@@ -3,114 +3,304 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sổ Tay Nội Trú - Tầng 1</title>
+  <title>Sổ Tay Nội Trú - Tầng 2</title>
   <style>
     :root {
-      --bg: #f3f5f9;
+      --bg: #f4f6fb;
       --surface: #ffffff;
+      --surface-2: #f8fafc;
       --text: #1e293b;
       --subtext: #64748b;
-      --border: #cbd5e1;
+      --border: #e2e8f0;
       --tab-bg: #e2e8f0;
       --primary: #2563eb;
       --primary-soft: #dbeafe;
-      --shadow: rgba(0, 0, 0, 0.06);
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
 
-    /* Giao diện ban đêm dịu mắt cho buổi tối */
     body.dark-mode {
-      --bg: #0f172a;
-      --surface: #1e293b;
+      --bg: #0b1120;
+      --surface: #151f32;
+      --surface-2: #1e293b;
       --text: #f1f5f9;
       --subtext: #94a3b8;
-      --border: #334155;
-      --tab-bg: #334155;
-      --shadow: rgba(0, 0, 0, 0.35);
+      --border: #283548;
+      --tab-bg: #1e293b;
+      --success-soft: rgba(22, 163, 74, 0.2);
+      --danger-soft: rgba(220, 38, 38, 0.2);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    /* Các tông màu chủ đạo */
     body.theme-green { --primary: #059669; --primary-soft: #d1fae5; }
     body.theme-purple { --primary: #7c3aed; --primary-soft: #ede9fe; }
-    body.theme-orange { --primary: #d97706; --primary-soft: #fef3c7; }
+    body.theme-orange { --primary: #ea580c; --primary-soft: #ffedd5; }
 
     body.dark-mode.theme-blue { --primary-soft: rgba(37, 99, 235, 0.25); }
     body.dark-mode.theme-green { --primary-soft: rgba(5, 150, 105, 0.25); }
     body.dark-mode.theme-purple { --primary-soft: rgba(124, 58, 237, 0.25); }
-    body.dark-mode.theme-orange { --primary-soft: rgba(217, 119, 6, 0.25); }
+    body.dark-mode.theme-orange { --primary-soft: rgba(234, 88, 12, 0.25); }
 
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 500px; margin: 0 auto; }
-
-    /* Thanh tiêu đề & công cụ giao diện */
-    .top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
-    h1 { font-size: 21px; margin: 0 0 4px; color: var(--text); }
-    .sub { font-size: 13px; color: var(--subtext); }
-
-    .theme-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-    .dark-btn {
-      background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer;
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
     }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px 14px 36px;
+    }
+
+    .container { max-width: 520px; margin: 0 auto; }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    h1 { font-size: 21px; margin: 0 0 3px; letter-spacing: -0.3px; }
+    .sub { font-size: 12.5px; color: var(--subtext); }
+
+    .theme-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+    .dark-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
     .color-dots { display: flex; gap: 6px; }
     .dot {
-      width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--surface);
-      box-shadow: 0 0 0 1px var(--border); cursor: pointer;
+      width: 19px; height: 19px; border-radius: 50%;
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--border);
+      cursor: pointer;
     }
     .dot.active { transform: scale(1.18); box-shadow: 0 0 0 2px var(--text); }
 
-    /* Thanh chuyển chế độ */
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    /* Thanh giải trí nhẹ: XP & Chuỗi đúng */
+    .game-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+    }
+
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    .streak-text { font-weight: 600; color: var(--text); }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--tab-bg);
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 12px;
+    }
+
     .tab-btn {
-      flex: 1; padding: 12px; border: none; border-radius: 10px;
-      font-weight: 600; font-size: 14px; cursor: pointer;
-      background: var(--tab-bg); color: var(--subtext);
+      padding: 10px 6px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--subtext);
     }
-    .tab-btn.active { background: var(--primary); color: #fff; }
 
-    /* Ô nhập liệu & bộ lọc */
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
     select, input, textarea {
-      width: 100%; padding: 12px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 15px; margin-bottom: 10px;
-      background: var(--surface); color: var(--text);
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14.5px;
+      margin-bottom: 10px;
+      background: var(--surface);
+      color: var(--text);
     }
 
-    /* Thẻ ghi nhớ (Flashcard) */
+    .card-box, .quiz-box, .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
     .card-box {
-      background: var(--surface); border-radius: 16px; padding: 28px 20px;
-      min-height: 220px; display: flex; flex-direction: column;
-      justify-content: center; align-items: center; text-align: center;
-      box-shadow: 0 4px 12px var(--shadow); cursor: pointer;
-      border: 1.5px solid var(--border); margin-bottom: 14px;
+      min-height: 215px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
     }
-    .card-tag {
-      font-size: 12px; font-weight: 700; text-transform: uppercase;
-      color: var(--primary); background: var(--primary-soft); padding: 4px 12px;
-      border-radius: 20px; margin-bottom: 16px;
-    }
-    .card-text { font-size: 18px; line-height: 1.55; font-weight: 500; white-space: pre-line; }
-    .card-hint { font-size: 12px; color: var(--subtext); margin-top: 18px; }
 
-    /* Nút điều hướng */
-    .nav-row { display: flex; gap: 10px; margin-bottom: 16px; }
-    .btn {
-      flex: 1; padding: 13px; border: none; border-radius: 10px;
-      font-size: 15px; font-weight: 600; cursor: pointer;
+    .pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
+
+    .card-text { font-size: 18px; line-height: 1.55; font-weight: 600; white-space: pre-line; }
+    .card-hint { font-size: 12px; color: var(--subtext); margin-top: 14px; }
+
+    .nav-row { display: flex; gap: 10px; margin-bottom: 10px; }
+
+    .btn {
+      flex: 1;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: rgba(220, 38, 38, 0.15); color: #ef4444; padding: 6px 10px; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
 
-    /* Danh sách sổ tay */
-    .form-box, .note-item {
-      background: var(--surface); padding: 14px; border-radius: 12px;
-      margin-bottom: 12px; border: 1px solid var(--border);
-      box-shadow: 0 2px 6px var(--shadow);
+    /* Trắc nghiệm */
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
-    .note-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .note-subject { font-size: 12px; font-weight: 700; color: var(--primary); }
-    .note-q { font-weight: 600; margin-bottom: 4px; }
-    .note-a { font-size: 14px; color: var(--subtext); white-space: pre-line; }
+
+    .wrong-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+
+    .quiz-q { font-size: 17px; font-weight: 600; line-height: 1.5; margin-bottom: 14px; white-space: pre-line; }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 500;
+      margin-bottom: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .feedback-good { border-color: var(--success); background: var(--success-soft); color: var(--text); }
+    .feedback-bad { border-color: var(--danger); background: var(--danger-soft); color: var(--text); }
+
+    .opt-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+    .small-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .del-btn { background: var(--danger-soft); color: var(--danger); }
+    .ok-btn { background: var(--success-soft); color: var(--success); }
     .hidden { display: none; }
   </style>
 </head>
@@ -119,7 +309,7 @@
     <div class="top-bar">
       <div>
         <h1>Sổ Tay Nội Trú</h1>
-        <div class="sub">Chạy offline • Tự động lưu bài</div>
+        <div class="sub">Tầng 2 • Học nhẹ nhàng, ôn đúng chỗ hổng</div>
       </div>
       <div class="theme-controls">
         <button class="dark-btn" id="darkToggle" onclick="toggleDarkMode()">🌙 Chế độ tối</button>
@@ -127,64 +317,182 @@
           <div class="dot active" style="background:#2563eb;" onclick="setTheme('theme-blue', this)"></div>
           <div class="dot" style="background:#059669;" onclick="setTheme('theme-green', this)"></div>
           <div class="dot" style="background:#7c3aed;" onclick="setTheme('theme-purple', this)"></div>
-          <div class="dot" style="background:#d97706;" onclick="setTheme('theme-orange', this)"></div>
+          <div class="dot" style="background:#ea580c;" onclick="setTheme('theme-orange', this)"></div>
         </div>
       </div>
     </div>
 
-    <!-- Chuyển tab -->
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('flashcard', this)">Thẻ ghi nhớ</button>
-      <button class="tab-btn" onclick="switchTab('notebook', this)">Sổ tay & Thêm bài</button>
+    <!-- Thanh giải trí nhẹ -->
+    <div class="game-bar">
+      <span class="badge" id="xpBadge">⭐ 0 XP</span>
+      <span class="streak-text" id="streakText">🔥 Chuỗi đúng: 0</span>
     </div>
 
-    <!-- Lọc theo môn -->
-    <select id="subjectFilter" onchange="filterCards()">
+    <!-- 3 Tab chính -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('quiz', this)">🎯 Luyện tập</button>
+      <button class="tab-btn" onclick="switchTab('flashcard', this)">🃏 Thẻ nhớ</button>
+      <button class="tab-btn" onclick="switchTab('add', this)">➕ Thêm bài</button>
+    </div>
+
+    <!-- Lọc môn chung -->
+    <select id="subjectFilter" onchange="onFilterChange()">
       <option value="ALL">Tất cả các môn</option>
     </select>
 
-    <!-- KHU VỰC 1: THẺ GHI NHỚ -->
-    <div id="flashcardView">
+    <!-- TAB 1: LUYỆN TRẮC NGHIỆM -->
+    <div id="quizView">
+      <div class="quiz-box">
+        <div class="quiz-top">
+          <span class="pill" id="quizSubject" style="margin-bottom:0;">MÔN HỌC</span>
+          <label class="wrong-toggle">
+            <input type="checkbox" id="onlyWrongBox" onchange="resetQuizPool()" />
+            Chỉ câu hay sai (<span id="wrongCount">0</span>)
+          </label>
+        </div>
+
+        <div class="quiz-q" id="quizQuestion">Đang tải câu hỏi...</div>
+        <div id="quizOptions"></div>
+        <div id="quizFeedback" class="feedback-box hidden"></div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-primary" onclick="nextQuiz()">Câu tiếp theo →</button>
+        <button class="btn btn-secondary" onclick="shuffleQuiz()">🔀 Đảo câu</button>
+      </div>
+      <div style="text-align:center; font-size:12.5px; color:var(--subtext);" id="quizCounter">0 / 0</div>
+    </div>
+
+    <!-- TAB 2: THẺ GHI NHỚ -->
+    <div id="flashcardView" class="hidden">
       <div class="card-box" onclick="flipCard()">
-        <div class="card-tag" id="cardSubject">Môn học</div>
+        <div class="pill" id="cardSubject">Môn học</div>
         <div class="card-text" id="cardContent">Chưa có thẻ nào</div>
-        <div class="card-hint" id="cardHint">Chạm vào thẻ để lật mặt sau</div>
+        <div class="card-hint" id="cardHint">Chạm vào thẻ để lật xem đáp án</div>
       </div>
       <div class="nav-row">
         <button class="btn btn-secondary" onclick="prevCard()">← Thẻ trước</button>
         <button class="btn btn-primary" onclick="nextCard()">Thẻ tiếp →</button>
       </div>
-      <div style="text-align:center; font-size:13px; color:var(--subtext);" id="counter">0 / 0</div>
+      <div style="text-align:center; font-size:12.5px; color:var(--subtext);" id="cardCounter">0 / 0</div>
     </div>
 
-    <!-- KHU VỰC 2: SỔ TAY & THÊM KIẾN THỨC -->
-    <div id="notebookView" class="hidden">
-      <div class="form-box">
-        <div style="font-weight:700; margin-bottom:10px;">+ Thêm kiến thức mới</div>
-        <input type="text" id="newSubject" placeholder="Tên môn (VD: Toán 11, Hóa, Sử...)" />
-        <input type="text" id="newFront" placeholder="Mặt trước (Câu hỏi / Tên công thức / Từ khóa)" />
-        <textarea id="newBack" rows="3" placeholder="Mặt sau (Đáp án / Nội dung cần nhớ)"></textarea>
-        <button class="btn btn-primary" style="width:100%;" onclick="addCard()">Lưu vào sổ tay</button>
+    <!-- TAB 3: THÊM BÀI & QUẢN LÝ -->
+    <div id="addView" class="hidden">
+      <div class="panel">
+        <div style="font-weight:700; margin-bottom:10px;">+ Thêm câu hỏi trắc nghiệm mới</div>
+        <input type="text" id="qSubject" placeholder="Môn học (VD: Toán 11, Hóa 11, Sử 11...)" />
+        <textarea id="qText" rows="2" placeholder="Nội dung câu hỏi dễ hiểu..."></textarea>
+        <div class="opt-grid-2">
+          <input type="text" id="optA" placeholder="Đáp án A" style="margin-bottom:8px;" />
+          <input type="text" id="optB" placeholder="Đáp án B" style="margin-bottom:8px;" />
+          <input type="text" id="optC" placeholder="Đáp án C" />
+          <input type="text" id="optD" placeholder="Đáp án D" />
+        </div>
+        <select id="correctOpt">
+          <option value="0">Đáp án đúng là: A</option>
+          <option value="1">Đáp án đúng là: B</option>
+          <option value="2">Đáp án đúng là: C</option>
+          <option value="3">Đáp án đúng là: D</option>
+        </select>
+        <input type="text" id="qExplain" placeholder="Giải thích ngắn gọn (VD: Vì đạo hàm của sin là cos)" />
+        <button class="btn btn-primary" style="width:100%;" onclick="addQuizQuestion()">Lưu câu trắc nghiệm</button>
       </div>
 
-      <div style="font-weight:700; margin-bottom:10px;">Danh sách đã lưu</div>
-      <div id="noteList"></div>
+      <div class="panel">
+        <div style="font-weight:700; margin-bottom:10px;">+ Thêm thẻ ghi nhớ nhanh</div>
+        <input type="text" id="fSubject" placeholder="Môn học" />
+        <input type="text" id="fFront" placeholder="Mặt trước (Câu hỏi / Công thức)" />
+        <textarea id="fBack" rows="2" placeholder="Mặt sau (Đáp án / Ý chính)"></textarea>
+        <button class="btn btn-soft" style="width:100%;" onclick="addFlashcard()">Lưu thẻ ghi nhớ</button>
+      </div>
+
+      <div style="font-weight:700; margin:14px 0 8px;">Danh sách câu trắc nghiệm</div>
+      <div id="manageQuizList"></div>
     </div>
   </div>
 
   <script>
-    const defaultData = [
-      { id: 1, subject: "Toán 11", front: "Công thức đạo hàm của sin(x)?", back: "(sin x)' = cos x" },
-      { id: 2, subject: "Hóa 11", front: "Ankan có công thức tổng quát là gì?", back: "CnH2n+2 (với n ≥ 1)" },
+    const defaultCards = [
+      { id: 1, subject: "Toán 11", front: "Đạo hàm của sin(x) là gì?", back: "(sin x)' = cos x" },
+      { id: 2, subject: "Hóa 11", front: "Công thức chung của ankan là gì?", back: "CnH2n+2 (với n ≥ 1)" },
       { id: 3, subject: "Lịch sử 11", front: "Cách mạng tháng Mười Nga diễn ra năm nào?", back: "Năm 1917" }
     ];
 
-    let cards = JSON.parse(localStorage.getItem("noitru_cards_v1")) || defaultData;
-    let filtered = [...cards];
-    let currentIndex = 0;
+    const defaultQuizzes = [
+      {
+        id: 101,
+        subject: "Toán 11",
+        question: "Đạo hàm của hàm số y = sin(x) là biểu thức nào?",
+        options: ["cos(x)", "-cos(x)", "sin(x)", "-sin(x)"],
+        answer: 0,
+        explain: "Mẹo nhớ nhanh: đạo hàm của sin ra dương cos."
+      },
+      {
+        id: 102,
+        subject: "Hóa 11",
+        question: "Hydrocacbon no, mạch hở (ankan) có công thức tổng quát là gì?",
+        options: ["CnH2n", "CnH2n+2", "CnH2n-2", "CnH2n+1OH"],
+        answer: 1,
+        explain: "Ankan no mạch hở nên số H tối đa là 2n + 2."
+      },
+      {
+        id: 103,
+        subject: "Lịch sử 11",
+        question: "Cách mạng tháng Mười Nga bùng nổ vào năm nào?",
+        options: ["1905", "1914", "1917", "1921"],
+        answer: 2,
+        explain: "Cách mạng tháng Mười Nga diễn ra năm 1917, mở ra thời kỳ mới."
+      },
+      {
+        id: 104,
+        subject: "Tiếng Anh 11",
+        question: "Cấu trúc 'used to + V_inf' dùng để diễn tả điều gì?",
+        options: [
+          "Thói quen hoặc trạng thái từng xảy ra trong quá khứ",
+          "Hành động đang xảy ra ngay lúc nói",
+          "Kế hoạch chắc chắn ở tương lai gần",
+          "Câu điều kiện loại 1"
+        ],
+        answer: 0,
+        explain: "'used to + V nguyên mẫu' nói về việc trước đây từng làm/từng có nhưng nay không còn như vậy."
+      }
+    ];
+
+    const praiseList = [
+      "Chuẩn luôn! Thêm một bước nhỏ nữa rồi.",
+      "Đúng rồi đó, giữ nhịp nhẹ nhàng thế này là ổn!",
+      "Tuyệt vời, bạn đang nhớ bài dần rồi đấy."
+    ];
+
+    let cards = JSON.parse(localStorage.getItem("noitru_cards_v1")) || defaultCards;
+    let quizzes = JSON.parse(localStorage.getItem("noitru_quizzes_v2")) || defaultQuizzes;
+    let wrongIds = JSON.parse(localStorage.getItem("noitru_wrong_v2")) || [];
+    let xp = Number(localStorage.getItem("noitru_xp_v2") || 0);
+    let streak = Number(localStorage.getItem("noitru_streak_v2") || 0);
+
+    let quizPool = [];
+    let quizIdx = 0;
+    let answered = false;
+
+    let filteredCards = [...cards];
+    let cardIdx = 0;
     let isFlipped = false;
 
-    // Khôi phục giao diện đã chọn (Tối/Sáng và Màu chủ đề)
+    function saveAll() {
+      localStorage.setItem("noitru_cards_v1", JSON.stringify(cards));
+      localStorage.setItem("noitru_quizzes_v2", JSON.stringify(quizzes));
+      localStorage.setItem("noitru_wrong_v2", JSON.stringify(wrongIds));
+      localStorage.setItem("noitru_xp_v2", String(xp));
+      localStorage.setItem("noitru_streak_v2", String(streak));
+    }
+
+    function renderGameBar() {
+      document.getElementById("xpBadge").innerText = `⭐ ${xp} XP`;
+      document.getElementById("streakText").innerText = `🔥 Chuỗi đúng: ${streak}`;
+      document.getElementById("wrongCount").innerText = wrongIds.length;
+    }
+
     function initAppearance() {
       const savedDark = localStorage.getItem("noitru_dark_mode") === "true";
       const savedTheme = localStorage.getItem("noitru_theme") || "theme-blue";
@@ -211,116 +519,279 @@
       dotEl.classList.add("active");
     }
 
-    function saveData() {
-      localStorage.setItem("noitru_cards_v1", JSON.stringify(cards));
-    }
-
     function updateSubjectOptions() {
       const select = document.getElementById("subjectFilter");
       const currentVal = select.value;
-      const subjects = [...new Set(cards.map(c => c.subject))];
-      select.innerHTML = `<option value="ALL">Tất cả các môn (${cards.length} thẻ)</option>`;
-      subjects.forEach(sub => {
+      const allSubjects = [...new Set([...quizzes.map(q => q.subject), ...cards.map(c => c.subject)])];
+      select.innerHTML = `<option value="ALL">Tất cả các môn</option>`;
+      allSubjects.forEach(sub => {
         select.innerHTML += `<option value="${sub}">${sub}</option>`;
       });
-      if (subjects.includes(currentVal)) select.value = currentVal;
+      if (allSubjects.includes(currentVal)) select.value = currentVal;
     }
 
+    function onFilterChange() {
+      resetQuizPool();
+      filterCards();
+      renderManageQuizList();
+    }
+
+    function resetQuizPool() {
+      const sub = document.getElementById("subjectFilter").value;
+      const onlyWrong = document.getElementById("onlyWrongBox").checked;
+      quizPool = quizzes.filter(q => {
+        const matchSub = sub === "ALL" || q.subject === sub;
+        const matchWrong = !onlyWrong || wrongIds.includes(q.id);
+        return matchSub && matchWrong;
+      });
+      quizIdx = 0;
+      answered = false;
+      renderQuiz();
+    }
+
+    function shuffleQuiz() {
+      for (let i = quizPool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [quizPool[i], quizPool[j]] = [quizPool[j], quizPool[i]];
+      }
+      quizIdx = 0;
+      answered = false;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const qEl = document.getElementById("quizQuestion");
+      const optEl = document.getElementById("quizOptions");
+      const fbEl = document.getElementById("quizFeedback");
+      const cntEl = document.getElementById("quizCounter");
+      const subEl = document.getElementById("quizSubject");
+
+      fbEl.className = "feedback-box hidden";
+      fbEl.innerHTML = "";
+      answered = false;
+
+      if (quizPool.length === 0) {
+        subEl.innerText = "THÔNG BÁO";
+        qEl.innerText = document.getElementById("onlyWrongBox").checked
+          ? "Chưa có câu nào nằm trong danh sách 'Chỉ câu hay sai'. Bạn làm rất tốt!"
+          : "Chưa có câu trắc nghiệm ở mục này. Hãy sang tab 'Thêm bài' để tạo nhé.";
+        optEl.innerHTML = "";
+        cntEl.innerText = "0 / 0";
+        return;
+      }
+
+      const item = quizPool[quizIdx];
+      const isMarkedWrong = wrongIds.includes(item.id);
+      subEl.innerText = `${item.subject}${isMarkedWrong ? " • CÂU CẦN ÔN" : ""}`;
+      qEl.innerText = item.question;
+      cntEl.innerText = `Câu ${quizIdx + 1} / ${quizPool.length}`;
+
+      const letters = ["A", "B", "C", "D"];
+      optEl.innerHTML = item.options.map((op, i) => `
+        <button class="option-btn" onclick="selectOption(${i}, this)">
+          <strong>${letters[i]}.</strong> <span>${op}</span>
+        </button>
+      `).join("");
+    }
+
+    function selectOption(chosenIdx, btnEl) {
+      if (answered || quizPool.length === 0) return;
+      answered = true;
+
+      const item = quizPool[quizIdx];
+      const allBtns = document.querySelectorAll("#quizOptions .option-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      const fbEl = document.getElementById("quizFeedback");
+      const explainText = item.explain ? `<br><span style="color:var(--subtext);">💡 ${item.explain}</span>` : "";
+
+      if (chosenIdx === item.answer) {
+        btnEl.classList.add("correct");
+        xp += 10;
+        streak += 1;
+        wrongIds = wrongIds.filter(id => id !== item.id);
+        saveAll();
+        renderGameBar();
+        const msg = praiseList[streak % praiseList.length];
+        fbEl.className = "feedback-box feedback-good";
+        fbEl.innerHTML = `<strong>+10 XP • ${msg}</strong>${explainText}`;
+      } else {
+        btnEl.classList.add("wrong");
+        if (allBtns[item.answer]) allBtns[item.answer].classList.add("correct");
+        streak = 0;
+        if (!wrongIds.includes(item.id)) wrongIds.push(item.id);
+        saveAll();
+        renderGameBar();
+        const letters = ["A", "B", "C", "D"];
+        fbEl.className = "feedback-box feedback-bad";
+        fbEl.innerHTML = `<strong>Chưa đúng rồi! Đáp án đúng là ${letters[item.answer]}.</strong> Câu này đã được lưu vào danh sách ôn lại.${explainText}`;
+      }
+    }
+
+    function nextQuiz() {
+      if (quizPool.length === 0) return;
+      quizIdx = (quizIdx + 1) % quizPool.length;
+      renderQuiz();
+    }
+
+    function addQuizQuestion() {
+      const subject = document.getElementById("qSubject").value.trim();
+      const question = document.getElementById("qText").value.trim();
+      const opts = [
+        document.getElementById("optA").value.trim(),
+        document.getElementById("optB").value.trim(),
+        document.getElementById("optC").value.trim(),
+        document.getElementById("optD").value.trim()
+      ];
+      const answer = Number(document.getElementById("correctOpt").value);
+      const explain = document.getElementById("qExplain").value.trim();
+
+      if (!subject || !question || opts.some(o => !o)) {
+        alert("Bạn hãy nhập đủ Môn học, Câu hỏi và cả 4 đáp án A, B, C, D nhé!");
+        return;
+      }
+
+      quizzes.unshift({
+        id: Date.now(),
+        subject,
+        question,
+        options: opts,
+        answer,
+        explain
+      });
+      saveAll();
+
+      ["qText", "optA", "optB", "optC", "optD", "qExplain"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+
+      updateSubjectOptions();
+      resetQuizPool();
+      renderManageQuizList();
+      alert("Đã thêm câu trắc nghiệm mới!");
+    }
+
+    function deleteQuiz(id) {
+      if (!confirm("Xóa câu hỏi này?")) return;
+      quizzes = quizzes.filter(q => q.id !== id);
+      wrongIds = wrongIds.filter(wid => wid !== id);
+      saveAll();
+      renderGameBar();
+      updateSubjectOptions();
+      resetQuizPool();
+      renderManageQuizList();
+    }
+
+    function clearWrongFlag(id) {
+      wrongIds = wrongIds.filter(wid => wid !== id);
+      saveAll();
+      renderGameBar();
+      resetQuizPool();
+      renderManageQuizList();
+    }
+
+    function renderManageQuizList() {
+      const sub = document.getElementById("subjectFilter").value;
+      const list = sub === "ALL" ? quizzes : quizzes.filter(q => q.subject === sub);
+      const box = document.getElementById("manageQuizList");
+
+      if (list.length === 0) {
+        box.innerHTML = `<div style="color:var(--subtext); font-size:13.5px;">Chưa có câu hỏi nào.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(q => {
+        const isWrong = wrongIds.includes(q.id);
+        return `
+          <div class="item-card">
+            <div class="item-head">
+              <span style="font-size:12px; font-weight:700; color:var(--primary);">${q.subject}${isWrong ? " • Hay sai" : ""}</span>
+              <div style="display:flex; gap:6px;">
+                ${isWrong ? `<button class="small-btn ok-btn" onclick="clearWrongFlag(${q.id})">Đã nhớ</button>` : ""}
+                <button class="small-btn del-btn" onclick="deleteQuiz(${q.id})">Xóa</button>
+              </div>
+            </div>
+            <div style="font-weight:600; font-size:14px;">${q.question}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Flashcards
     function filterCards() {
       const val = document.getElementById("subjectFilter").value;
-      filtered = val === "ALL" ? [...cards] : cards.filter(c => c.subject === val);
-      currentIndex = 0;
+      filteredCards = val === "ALL" ? [...cards] : cards.filter(c => c.subject === val);
+      cardIdx = 0;
       isFlipped = false;
       renderCard();
-      renderList();
     }
 
     function renderCard() {
-      if (filtered.length === 0) {
+      if (filteredCards.length === 0) {
         document.getElementById("cardSubject").innerText = "Trống";
-        document.getElementById("cardContent").innerText = "Chưa có thẻ nào ở môn này.\nHãy chuyển sang tab 'Sổ tay & Thêm bài' để tạo mới.";
+        document.getElementById("cardContent").innerText = "Chưa có thẻ ghi nhớ ở môn này.";
         document.getElementById("cardHint").innerText = "";
-        document.getElementById("counter").innerText = "0 / 0";
+        document.getElementById("cardCounter").innerText = "0 / 0";
         return;
       }
-      const card = filtered[currentIndex];
-      document.getElementById("cardSubject").innerText = card.subject + (isFlipped ? " • ĐÁP ÁN" : " • CÂU HỎI");
-      document.getElementById("cardContent").innerText = isFlipped ? card.back : card.front;
-      document.getElementById("cardHint").innerText = isFlipped ? "Chạm để quay lại câu hỏi" : "Chạm vào thẻ để xem đáp án";
-      document.getElementById("counter").innerText = `Thẻ ${currentIndex + 1} / ${filtered.length}`;
+      const c = filteredCards[cardIdx];
+      document.getElementById("cardSubject").innerText = `${c.subject} • ${isFlipped ? "ĐÁP ÁN" : "CÂU HỎI"}`;
+      document.getElementById("cardContent").innerText = isFlipped ? c.back : c.front;
+      document.getElementById("cardHint").innerText = isFlipped ? "Chạm để quay lại" : "Chạm vào thẻ để xem đáp án";
+      document.getElementById("cardCounter").innerText = `Thẻ ${cardIdx + 1} / ${filteredCards.length}`;
     }
 
     function flipCard() {
-      if (filtered.length === 0) return;
+      if (filteredCards.length === 0) return;
       isFlipped = !isFlipped;
       renderCard();
     }
 
     function nextCard() {
-      if (filtered.length === 0) return;
-      currentIndex = (currentIndex + 1) % filtered.length;
+      if (filteredCards.length === 0) return;
+      cardIdx = (cardIdx + 1) % filteredCards.length;
       isFlipped = false;
       renderCard();
     }
 
     function prevCard() {
-      if (filtered.length === 0) return;
-      currentIndex = (currentIndex - 1 + filtered.length) % filtered.length;
+      if (filteredCards.length === 0) return;
+      cardIdx = (cardIdx - 1 + filteredCards.length) % filteredCards.length;
       isFlipped = false;
       renderCard();
     }
 
-    function addCard() {
-      const subject = document.getElementById("newSubject").value.trim();
-      const front = document.getElementById("newFront").value.trim();
-      const back = document.getElementById("newBack").value.trim();
+    function addFlashcard() {
+      const subject = document.getElementById("fSubject").value.trim();
+      const front = document.getElementById("fFront").value.trim();
+      const back = document.getElementById("fBack").value.trim();
       if (!subject || !front || !back) {
-        alert("Bạn hãy nhập đủ Tên môn, Mặt trước và Mặt sau nhé!");
+        alert("Bạn hãy nhập đủ Môn học, Mặt trước và Mặt sau nhé!");
         return;
       }
       cards.unshift({ id: Date.now(), subject, front, back });
-      saveData();
-      document.getElementById("newFront").value = "";
-      document.getElementById("newBack").value = "";
+      localStorage.setItem("noitru_cards_v1", JSON.stringify(cards));
+      document.getElementById("fFront").value = "";
+      document.getElementById("fBack").value = "";
       updateSubjectOptions();
       filterCards();
-      alert("Đã lưu kiến thức mới!");
-    }
-
-    function deleteCard(id) {
-      if (!confirm("Xóa thẻ kiến thức này?")) return;
-      cards = cards.filter(c => c.id !== id);
-      saveData();
-      updateSubjectOptions();
-      filterCards();
-    }
-
-    function renderList() {
-      const list = document.getElementById("noteList");
-      if (filtered.length === 0) {
-        list.innerHTML = `<div style="color:var(--subtext); font-size:14px;">Chưa có ghi chú nào.</div>`;
-        return;
-      }
-      list.innerHTML = filtered.map(c => `
-        <div class="note-item">
-          <div class="note-header">
-            <span class="note-subject">${c.subject}</span>
-            <button class="btn-danger" onclick="deleteCard(${c.id})">Xóa</button>
-          </div>
-          <div class="note-q">${c.front}</div>
-          <div class="note-a">${c.back}</div>
-        </div>
-      `).join("");
+      alert("Đã lưu thẻ ghi nhớ mới!");
     }
 
     function switchTab(tab, btn) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
+      document.getElementById("quizView").classList.toggle("hidden", tab !== "quiz");
       document.getElementById("flashcardView").classList.toggle("hidden", tab !== "flashcard");
-      document.getElementById("notebookView").classList.toggle("hidden", tab !== "notebook");
+      document.getElementById("addView").classList.toggle("hidden", tab !== "add");
     }
 
     initAppearance();
+    renderGameBar();
     updateSubjectOptions();
+    resetQuizPool();
     filterCards();
+    renderManageQuizList();
   </script>
+</body>
+</html>
