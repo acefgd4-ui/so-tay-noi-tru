@@ -5,69 +5,132 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sổ Tay Nội Trú - Tầng 1</title>
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: #f3f5f9; color: #1e293b; padding: 16px; }
+    :root {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --subtext: #64748b;
+      --border: #cbd5e1;
+      --tab-bg: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --shadow: rgba(0, 0, 0, 0.06);
+    }
+
+    /* Giao diện ban đêm dịu mắt cho buổi tối */
+    body.dark-mode {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --subtext: #94a3b8;
+      --border: #334155;
+      --tab-bg: #334155;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+
+    /* Các tông màu chủ đạo */
+    body.theme-green { --primary: #059669; --primary-soft: #d1fae5; }
+    body.theme-purple { --primary: #7c3aed; --primary-soft: #ede9fe; }
+    body.theme-orange { --primary: #d97706; --primary-soft: #fef3c7; }
+
+    body.dark-mode.theme-blue { --primary-soft: rgba(37, 99, 235, 0.25); }
+    body.dark-mode.theme-green { --primary-soft: rgba(5, 150, 105, 0.25); }
+    body.dark-mode.theme-purple { --primary-soft: rgba(124, 58, 237, 0.25); }
+    body.dark-mode.theme-orange { --primary-soft: rgba(217, 119, 6, 0.25); }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
     .container { max-width: 500px; margin: 0 auto; }
-    h1 { font-size: 22px; margin: 0 0 4px; color: #0f172a; }
-    .sub { font-size: 13px; color: #64748b; margin-bottom: 16px; }
+
+    /* Thanh tiêu đề & công cụ giao diện */
+    .top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
+    h1 { font-size: 21px; margin: 0 0 4px; color: var(--text); }
+    .sub { font-size: 13px; color: var(--subtext); }
+
+    .theme-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .dark-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .color-dots { display: flex; gap: 6px; }
+    .dot {
+      width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--border); cursor: pointer;
+    }
+    .dot.active { transform: scale(1.18); box-shadow: 0 0 0 2px var(--text); }
 
     /* Thanh chuyển chế độ */
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
     .tab-btn {
       flex: 1; padding: 12px; border: none; border-radius: 10px;
       font-weight: 600; font-size: 14px; cursor: pointer;
-      background: #e2e8f0; color: #475569;
+      background: var(--tab-bg); color: var(--subtext);
     }
-    .tab-btn.active { background: #2563eb; color: #fff; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
 
-    /* Bộ lọc môn học */
+    /* Ô nhập liệu & bộ lọc */
     select, input, textarea {
-      width: 100%; padding: 12px; border: 1px solid #cbd5e1;
-      border-radius: 10px; font-size: 15px; margin-bottom: 10px; background: #fff;
+      width: 100%; padding: 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 15px; margin-bottom: 10px;
+      background: var(--surface); color: var(--text);
     }
 
     /* Thẻ ghi nhớ (Flashcard) */
     .card-box {
-      background: #fff; border-radius: 16px; padding: 28px 20px;
-      min-height: 210px; display: flex; flex-direction: column;
+      background: var(--surface); border-radius: 16px; padding: 28px 20px;
+      min-height: 220px; display: flex; flex-direction: column;
       justify-content: center; align-items: center; text-align: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06); cursor: pointer;
-      border: 2px solid #e2e8f0; margin-bottom: 14px;
+      box-shadow: 0 4px 12px var(--shadow); cursor: pointer;
+      border: 1.5px solid var(--border); margin-bottom: 14px;
     }
     .card-tag {
       font-size: 12px; font-weight: 700; text-transform: uppercase;
-      color: #2563eb; background: #dbeafe; padding: 4px 10px;
-      border-radius: 20px; margin-bottom: 14px;
+      color: var(--primary); background: var(--primary-soft); padding: 4px 12px;
+      border-radius: 20px; margin-bottom: 16px;
     }
-    .card-text { font-size: 18px; line-height: 1.5; font-weight: 500; white-space: pre-line; }
-    .card-hint { font-size: 12px; color: #94a3b8; margin-top: 16px; }
+    .card-text { font-size: 18px; line-height: 1.55; font-weight: 500; white-space: pre-line; }
+    .card-hint { font-size: 12px; color: var(--subtext); margin-top: 18px; }
 
     /* Nút điều hướng */
-    .nav-row { display: flex; gap: 10px; margin-bottom: 20px; }
+    .nav-row { display: flex; gap: 10px; margin-bottom: 16px; }
     .btn {
       flex: 1; padding: 13px; border: none; border-radius: 10px;
       font-size: 15px; font-weight: 600; cursor: pointer;
     }
-    .btn-primary { background: #2563eb; color: #fff; }
-    .btn-secondary { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; }
-    .btn-danger { background: #fee2e2; color: #dc2626; padding: 6px 10px; font-size: 12px; border-radius: 6px; border: none; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(220, 38, 38, 0.15); color: #ef4444; padding: 6px 10px; font-size: 12px; border-radius: 6px; border: none; cursor: pointer; }
 
     /* Danh sách sổ tay */
-    .note-item {
-      background: #fff; padding: 14px; border-radius: 12px;
-      margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    .form-box, .note-item {
+      background: var(--surface); padding: 14px; border-radius: 12px;
+      margin-bottom: 12px; border: 1px solid var(--border);
+      box-shadow: 0 2px 6px var(--shadow);
     }
     .note-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .note-subject { font-size: 12px; font-weight: 700; color: #2563eb; }
+    .note-subject { font-size: 12px; font-weight: 700; color: var(--primary); }
     .note-q { font-weight: 600; margin-bottom: 4px; }
-    .note-a { font-size: 14px; color: #475569; white-space: pre-line; }
+    .note-a { font-size: 14px; color: var(--subtext); white-space: pre-line; }
     .hidden { display: none; }
   </style>
 </head>
-<body>
+<body class="theme-blue">
   <div class="container">
-    <h1>Sổ Tay Nội Trú (Tầng 1)</h1>
-    <div class="sub">Chạy offline trên điện thoại • Tự động lưu bài</div>
+    <div class="top-bar">
+      <div>
+        <h1>Sổ Tay Nội Trú</h1>
+        <div class="sub">Chạy offline • Tự động lưu bài</div>
+      </div>
+      <div class="theme-controls">
+        <button class="dark-btn" id="darkToggle" onclick="toggleDarkMode()">🌙 Chế độ tối</button>
+        <div class="color-dots" title="Đổi màu chủ đề">
+          <div class="dot active" style="background:#2563eb;" onclick="setTheme('theme-blue', this)"></div>
+          <div class="dot" style="background:#059669;" onclick="setTheme('theme-green', this)"></div>
+          <div class="dot" style="background:#7c3aed;" onclick="setTheme('theme-purple', this)"></div>
+          <div class="dot" style="background:#d97706;" onclick="setTheme('theme-orange', this)"></div>
+        </div>
+      </div>
+    </div>
 
     <!-- Chuyển tab -->
     <div class="tabs">
@@ -91,12 +154,12 @@
         <button class="btn btn-secondary" onclick="prevCard()">← Thẻ trước</button>
         <button class="btn btn-primary" onclick="nextCard()">Thẻ tiếp →</button>
       </div>
-      <div style="text-align:center; font-size:13px; color:#64748b;" id="counter">0 / 0</div>
+      <div style="text-align:center; font-size:13px; color:var(--subtext);" id="counter">0 / 0</div>
     </div>
 
     <!-- KHU VỰC 2: SỔ TAY & THÊM KIẾN THỨC -->
     <div id="notebookView" class="hidden">
-      <div style="background:#fff; padding:14px; border-radius:12px; margin-bottom:16px;">
+      <div class="form-box">
         <div style="font-weight:700; margin-bottom:10px;">+ Thêm kiến thức mới</div>
         <input type="text" id="newSubject" placeholder="Tên môn (VD: Toán 11, Hóa, Sử...)" />
         <input type="text" id="newFront" placeholder="Mặt trước (Câu hỏi / Tên công thức / Từ khóa)" />
@@ -110,7 +173,6 @@
   </div>
 
   <script>
-    // Dữ liệu mẫu ban đầu cho lớp 11
     const defaultData = [
       { id: 1, subject: "Toán 11", front: "Công thức đạo hàm của sin(x)?", back: "(sin x)' = cos x" },
       { id: 2, subject: "Hóa 11", front: "Ankan có công thức tổng quát là gì?", back: "CnH2n+2 (với n ≥ 1)" },
@@ -121,6 +183,33 @@
     let filtered = [...cards];
     let currentIndex = 0;
     let isFlipped = false;
+
+    // Khôi phục giao diện đã chọn (Tối/Sáng và Màu chủ đề)
+    function initAppearance() {
+      const savedDark = localStorage.getItem("noitru_dark_mode") === "true";
+      const savedTheme = localStorage.getItem("noitru_theme") || "theme-blue";
+      document.body.className = savedTheme + (savedDark ? " dark-mode" : "");
+      document.getElementById("darkToggle").innerText = savedDark ? "☀️ Chế độ sáng" : "🌙 Chế độ tối";
+
+      const themeMap = ["theme-blue", "theme-green", "theme-purple", "theme-orange"];
+      document.querySelectorAll(".dot").forEach((dot, idx) => {
+        dot.classList.toggle("active", themeMap[idx] === savedTheme);
+      });
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle("dark-mode");
+      localStorage.setItem("noitru_dark_mode", isDark);
+      document.getElementById("darkToggle").innerText = isDark ? "☀️ Chế độ sáng" : "🌙 Chế độ tối";
+    }
+
+    function setTheme(themeName, dotEl) {
+      const isDark = document.body.classList.contains("dark-mode");
+      document.body.className = themeName + (isDark ? " dark-mode" : "");
+      localStorage.setItem("noitru_theme", themeName);
+      document.querySelectorAll(".dot").forEach(d => d.classList.remove("active"));
+      dotEl.classList.add("active");
+    }
 
     function saveData() {
       localStorage.setItem("noitru_cards_v1", JSON.stringify(cards));
@@ -209,7 +298,7 @@
     function renderList() {
       const list = document.getElementById("noteList");
       if (filtered.length === 0) {
-        list.innerHTML = `<div style="color:#64748b; font-size:14px;">Chưa có ghi chú nào.</div>`;
+        list.innerHTML = `<div style="color:var(--subtext); font-size:14px;">Chưa có ghi chú nào.</div>`;
         return;
       }
       list.innerHTML = filtered.map(c => `
@@ -231,7 +320,7 @@
       document.getElementById("notebookView").classList.toggle("hidden", tab !== "notebook");
     }
 
-    // Khởi chạy lần đầu
+    initAppearance();
     updateSubjectOptions();
     filterCards();
   </script>
