@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ Tay Nội Trú - Tầng 1</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #f3f5f9; color: #1e293b; padding: 16px; }
+    .container { max-width: 500px; margin: 0 auto; }
+    h1 { font-size: 22px; margin: 0 0 4px; color: #0f172a; }
+    .sub { font-size: 13px; color: #64748b; margin-bottom: 16px; }
+
+    /* Thanh chuyển chế độ */
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      flex: 1; padding: 12px; border: none; border-radius: 10px;
+      font-weight: 600; font-size: 14px; cursor: pointer;
+      background: #e2e8f0; color: #475569;
+    }
+    .tab-btn.active { background: #2563eb; color: #fff; }
+
+    /* Bộ lọc môn học */
+    select, input, textarea {
+      width: 100%; padding: 12px; border: 1px solid #cbd5e1;
+      border-radius: 10px; font-size: 15px; margin-bottom: 10px; background: #fff;
+    }
+
+    /* Thẻ ghi nhớ (Flashcard) */
+    .card-box {
+      background: #fff; border-radius: 16px; padding: 28px 20px;
+      min-height: 210px; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06); cursor: pointer;
+      border: 2px solid #e2e8f0; margin-bottom: 14px;
+    }
+    .card-tag {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      color: #2563eb; background: #dbeafe; padding: 4px 10px;
+      border-radius: 20px; margin-bottom: 14px;
+    }
+    .card-text { font-size: 18px; line-height: 1.5; font-weight: 500; white-space: pre-line; }
+    .card-hint { font-size: 12px; color: #94a3b8; margin-top: 16px; }
+
+    /* Nút điều hướng */
+    .nav-row { display: flex; gap: 10px; margin-bottom: 20px; }
+    .btn {
+      flex: 1; padding: 13px; border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary { background: #2563eb; color: #fff; }
+    .btn-secondary { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; }
+    .btn-danger { background: #fee2e2; color: #dc2626; padding: 6px 10px; font-size: 12px; border-radius: 6px; border: none; }
+
+    /* Danh sách sổ tay */
+    .note-item {
+      background: #fff; padding: 14px; border-radius: 12px;
+      margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .note-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .note-subject { font-size: 12px; font-weight: 700; color: #2563eb; }
+    .note-q { font-weight: 600; margin-bottom: 4px; }
+    .note-a { font-size: 14px; color: #475569; white-space: pre-line; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Sổ Tay Nội Trú (Tầng 1)</h1>
+    <div class="sub">Chạy offline trên điện thoại • Tự động lưu bài</div>
+
+    <!-- Chuyển tab -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('flashcard', this)">Thẻ ghi nhớ</button>
+      <button class="tab-btn" onclick="switchTab('notebook', this)">Sổ tay & Thêm bài</button>
+    </div>
+
+    <!-- Lọc theo môn -->
+    <select id="subjectFilter" onchange="filterCards()">
+      <option value="ALL">Tất cả các môn</option>
+    </select>
+
+    <!-- KHU VỰC 1: THẺ GHI NHỚ -->
+    <div id="flashcardView">
+      <div class="card-box" onclick="flipCard()">
+        <div class="card-tag" id="cardSubject">Môn học</div>
+        <div class="card-text" id="cardContent">Chưa có thẻ nào</div>
+        <div class="card-hint" id="cardHint">Chạm vào thẻ để lật mặt sau</div>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="prevCard()">← Thẻ trước</button>
+        <button class="btn btn-primary" onclick="nextCard()">Thẻ tiếp →</button>
+      </div>
+      <div style="text-align:center; font-size:13px; color:#64748b;" id="counter">0 / 0</div>
+    </div>
+
+    <!-- KHU VỰC 2: SỔ TAY & THÊM KIẾN THỨC -->
+    <div id="notebookView" class="hidden">
+      <div style="background:#fff; padding:14px; border-radius:12px; margin-bottom:16px;">
+        <div style="font-weight:700; margin-bottom:10px;">+ Thêm kiến thức mới</div>
+        <input type="text" id="newSubject" placeholder="Tên môn (VD: Toán 11, Hóa, Sử...)" />
+        <input type="text" id="newFront" placeholder="Mặt trước (Câu hỏi / Tên công thức / Từ khóa)" />
+        <textarea id="newBack" rows="3" placeholder="Mặt sau (Đáp án / Nội dung cần nhớ)"></textarea>
+        <button class="btn btn-primary" style="width:100%;" onclick="addCard()">Lưu vào sổ tay</button>
+      </div>
+
+      <div style="font-weight:700; margin-bottom:10px;">Danh sách đã lưu</div>
+      <div id="noteList"></div>
+    </div>
+  </div>
+
+  <script>
+    // Dữ liệu mẫu ban đầu cho lớp 11
+    const defaultData = [
+      { id: 1, subject: "Toán 11", front: "Công thức đạo hàm của sin(x)?", back: "(sin x)' = cos x" },
+      { id: 2, subject: "Hóa 11", front: "Ankan có công thức tổng quát là gì?", back: "CnH2n+2 (với n ≥ 1)" },
+      { id: 3, subject: "Lịch sử 11", front: "Cách mạng tháng Mười Nga diễn ra năm nào?", back: "Năm 1917" }
+    ];
+
+    let cards = JSON.parse(localStorage.getItem("noitru_cards_v1")) || defaultData;
+    let filtered = [...cards];
+    let currentIndex = 0;
+    let isFlipped = false;
+
+    function saveData() {
+      localStorage.setItem("noitru_cards_v1", JSON.stringify(cards));
+    }
+
+    function updateSubjectOptions() {
+      const select = document.getElementById("subjectFilter");
+      const currentVal = select.value;
+      const subjects = [...new Set(cards.map(c => c.subject))];
+      select.innerHTML = `<option value="ALL">Tất cả các môn (${cards.length} thẻ)</option>`;
+      subjects.forEach(sub => {
+        select.innerHTML += `<option value="${sub}">${sub}</option>`;
+      });
+      if (subjects.includes(currentVal)) select.value = currentVal;
+    }
+
+    function filterCards() {
+      const val = document.getElementById("subjectFilter").value;
+      filtered = val === "ALL" ? [...cards] : cards.filter(c => c.subject === val);
+      currentIndex = 0;
+      isFlipped = false;
+      renderCard();
+      renderList();
+    }
+
+    function renderCard() {
+      if (filtered.length === 0) {
+        document.getElementById("cardSubject").innerText = "Trống";
+        document.getElementById("cardContent").innerText = "Chưa có thẻ nào ở môn này.\nHãy chuyển sang tab 'Sổ tay & Thêm bài' để tạo mới.";
+        document.getElementById("cardHint").innerText = "";
+        document.getElementById("counter").innerText = "0 / 0";
+        return;
+      }
+      const card = filtered[currentIndex];
+      document.getElementById("cardSubject").innerText = card.subject + (isFlipped ? " • ĐÁP ÁN" : " • CÂU HỎI");
+      document.getElementById("cardContent").innerText = isFlipped ? card.back : card.front;
+      document.getElementById("cardHint").innerText = isFlipped ? "Chạm để quay lại câu hỏi" : "Chạm vào thẻ để xem đáp án";
+      document.getElementById("counter").innerText = `Thẻ ${currentIndex + 1} / ${filtered.length}`;
+    }
+
+    function flipCard() {
+      if (filtered.length === 0) return;
+      isFlipped = !isFlipped;
+      renderCard();
+    }
+
+    function nextCard() {
+      if (filtered.length === 0) return;
+      currentIndex = (currentIndex + 1) % filtered.length;
+      isFlipped = false;
+      renderCard();
+    }
+
+    function prevCard() {
+      if (filtered.length === 0) return;
+      currentIndex = (currentIndex - 1 + filtered.length) % filtered.length;
+      isFlipped = false;
+      renderCard();
+    }
+
+    function addCard() {
+      const subject = document.getElementById("newSubject").value.trim();
+      const front = document.getElementById("newFront").value.trim();
+      const back = document.getElementById("newBack").value.trim();
+      if (!subject || !front || !back) {
+        alert("Bạn hãy nhập đủ Tên môn, Mặt trước và Mặt sau nhé!");
+        return;
+      }
+      cards.unshift({ id: Date.now(), subject, front, back });
+      saveData();
+      document.getElementById("newFront").value = "";
+      document.getElementById("newBack").value = "";
+      updateSubjectOptions();
+      filterCards();
+      alert("Đã lưu kiến thức mới!");
+    }
+
+    function deleteCard(id) {
+      if (!confirm("Xóa thẻ kiến thức này?")) return;
+      cards = cards.filter(c => c.id !== id);
+      saveData();
+      updateSubjectOptions();
+      filterCards();
+    }
+
+    function renderList() {
+      const list = document.getElementById("noteList");
+      if (filtered.length === 0) {
+        list.innerHTML = `<div style="color:#64748b; font-size:14px;">Chưa có ghi chú nào.</div>`;
+        return;
+      }
+      list.innerHTML = filtered.map(c => `
+        <div class="note-item">
+          <div class="note-header">
+            <span class="note-subject">${c.subject}</span>
+            <button class="btn-danger" onclick="deleteCard(${c.id})">Xóa</button>
+          </div>
+          <div class="note-q">${c.front}</div>
+          <div class="note-a">${c.back}</div>
+        </div>
+      `).join("");
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("flashcardView").classList.toggle("hidden", tab !== "flashcard");
+      document.getElementById("notebookView").classList.toggle("hidden", tab !== "notebook");
+    }
+
+    // Khởi chạy lần đầu
+    updateSubjectOptions();
+    filterCards();
+  </script>
+</body>
+</html>
