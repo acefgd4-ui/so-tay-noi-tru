@@ -55,9 +55,10 @@
       background: var(--bg);
       color: var(--text);
       padding: 16px 14px 40px;
+      overflow-x: hidden;
     }
 
-    .container { max-width: 520px; margin: 0 auto; }
+    .container { max-width: 520px; margin: 0 auto; width: 100%; }
 
     .top-bar {
       display: flex;
@@ -70,7 +71,7 @@
     h1 { font-size: 21px; margin: 0 0 3px; letter-spacing: -0.3px; }
     .sub { font-size: 12.5px; color: var(--subtext); }
 
-    .theme-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+    .theme-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; flex-shrink: 0; }
     .dark-btn {
       background: var(--surface);
       color: var(--text);
@@ -81,6 +82,7 @@
       font-weight: 600;
       cursor: pointer;
       box-shadow: var(--shadow);
+      white-space: nowrap;
     }
 
     .color-dots { display: flex; gap: 6px; }
@@ -113,9 +115,10 @@
       border-radius: 999px;
       font-weight: 700;
       font-size: 12.5px;
+      white-space: nowrap;
     }
 
-    .streak-text { font-weight: 600; color: var(--text); }
+    .streak-text { font-weight: 600; color: var(--text); white-space: nowrap; }
 
     .tabs {
       display: grid;
@@ -136,6 +139,7 @@
       cursor: pointer;
       background: transparent;
       color: var(--subtext);
+      white-space: nowrap;
     }
 
     .tab-btn.active {
@@ -146,6 +150,7 @@
 
     select, input, textarea {
       width: 100%;
+      max-width: 100%;
       padding: 12px;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -159,9 +164,11 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 20px 16px;
+      padding: 18px 16px;
       box-shadow: var(--shadow);
       margin-bottom: 12px;
+      width: 100%;
+      overflow: hidden;
     }
 
     .card-box {
@@ -181,24 +188,26 @@
       text-transform: uppercase;
       color: var(--primary);
       background: var(--primary-soft);
-      padding: 4px 11px;
+      padding: 5px 11px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      white-space: nowrap;
     }
 
-    .card-text { font-size: 18px; line-height: 1.55; font-weight: 600; white-space: pre-line; }
+    .card-text { font-size: 18px; line-height: 1.55; font-weight: 600; white-space: pre-line; margin-top: 10px; }
     .card-hint { font-size: 12px; color: var(--subtext); margin-top: 14px; }
 
-    .nav-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .nav-row { display: flex; gap: 8px; margin-bottom: 8px; width: 100%; }
 
     .btn {
       flex: 1;
+      min-width: 0;
       padding: 12px 12px;
       border: none;
       border-radius: 12px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .btn:active { transform: scale(0.98); }
@@ -211,12 +220,12 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
     .wrong-toggle {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 12.5px;
@@ -225,8 +234,16 @@
       cursor: pointer;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .wrong-toggle input {
+      width: auto;
+      margin: 0;
+      flex-shrink: 0;
     }
 
     .quiz-q { font-size: 17px; font-weight: 600; line-height: 1.5; margin-bottom: 14px; white-space: pre-line; }
@@ -244,7 +261,7 @@
       margin-bottom: 9px;
       cursor: pointer;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
     }
 
@@ -306,7 +323,7 @@
     <div class="top-bar">
       <div>
         <h1>Sổ Tay Nội Trú</h1>
-        <div class="sub">Tầng 2 • Đủ môn lớp 11 & tự tạo đề nhẹ</div>
+        <div class="sub">Tầng 2 • Sử 11, Tự nhiên & tự tạo đề nhẹ</div>
       </div>
       <div class="theme-controls">
         <button class="dark-btn" id="darkToggle" onclick="toggleDarkMode()">🌙 Chế độ tối</button>
@@ -330,19 +347,17 @@
       <button class="tab-btn" onclick="switchTab('add', this)">➕ Tạo & Quản lý</button>
     </div>
 
-    <!-- Bộ lọc đủ các môn lớp 11 -->
     <select id="subjectFilter" onchange="onFilterChange()">
-      <option value="ALL">Tất cả các môn (Đủ 10 môn lớp 11)</option>
+      <option value="ALL">Tất cả các môn</option>
     </select>
 
-    <!-- TAB 1: LUYỆN TRẮC NGHIỆM -->
     <div id="quizView">
       <div class="quiz-box">
         <div class="quiz-top">
-          <span class="pill" id="quizSubject" style="margin-bottom:0;">MÔN HỌC</span>
+          <span class="pill" id="quizSubject">MÔN HỌC</span>
           <label class="wrong-toggle">
             <input type="checkbox" id="onlyWrongBox" onchange="resetQuizPool()" />
-            Hay sai (<span id="wrongCount">0</span>)
+            <span>Hay sai (<span id="wrongCount">0</span>)</span>
           </label>
         </div>
 
@@ -361,10 +376,9 @@
       <div style="text-align:center; font-size:12.5px; color:var(--subtext);" id="quizCounter">0 / 0</div>
     </div>
 
-    <!-- TAB 2: THẺ GHI NHỚ -->
     <div id="flashcardView" class="hidden">
       <div class="card-box" onclick="flipCard()">
-        <div class="pill" id="cardSubject">Môn học</div>
+        <span class="pill" id="cardSubject">Môn học</span>
         <div class="card-text" id="cardContent">Chưa có thẻ nào</div>
         <div class="card-hint" id="cardHint">Chạm vào thẻ để lật xem đáp án</div>
       </div>
@@ -375,7 +389,6 @@
       <div style="text-align:center; font-size:12.5px; color:var(--subtext);" id="cardCounter">0 / 0</div>
     </div>
 
-    <!-- TAB 3: TỰ TẠO & QUẢN LÝ -->
     <div id="addView" class="hidden">
       <div class="panel">
         <div style="font-weight:700; margin-bottom:6px;">⚡ Tự động tạo câu trắc nghiệm từ Thẻ nhớ</div>
@@ -387,7 +400,7 @@
 
       <div class="panel">
         <div style="font-weight:700; margin-bottom:10px;">+ Tự thêm câu trắc nghiệm mới</div>
-        <input type="text" id="qSubject" placeholder="Môn học (VD: Toán 11, Vật lí 11, Hóa học 11...)" />
+        <input type="text" id="qSubject" placeholder="Môn học (VD: Lịch sử 11, Toán 11, Vật lí 11...)" />
         <textarea id="qText" rows="2" placeholder="Nội dung câu hỏi..."></textarea>
         <div class="opt-grid-2">
           <input type="text" id="optA" placeholder="Đáp án A" style="margin-bottom:8px;" />
@@ -408,8 +421,8 @@
       <div class="panel">
         <div style="font-weight:700; margin-bottom:10px;">+ Thêm thẻ ghi nhớ nhanh</div>
         <input type="text" id="fSubject" placeholder="Môn học" />
-        <input type="text" id="fFront" placeholder="Mặt trước (Câu hỏi / Công thức)" />
-        <textarea id="fBack" rows="2" placeholder="Mặt sau (Đáp án / Ý chính)"></textarea>
+        <input type="text" id="fFront" placeholder="Mặt trước (Câu hỏi / Sự kiện / Công thức)" />
+        <textarea id="fBack" rows="2" placeholder="Mặt sau (Đáp án / Năm / Ý chính)"></textarea>
         <button class="btn btn-secondary" style="width:100%;" onclick="addFlashcard()">Lưu thẻ ghi nhớ</button>
       </div>
 
@@ -419,13 +432,13 @@
   </div>
 
   <script>
-    const CORE_SUBJECTS_11 = [
+    const PRIORITY_SUBJECTS_11 = [
+      "Lịch sử 11",
       "Toán 11",
       "Vật lí 11",
       "Hóa học 11",
       "Sinh học 11",
       "Ngữ văn 11",
-      "Lịch sử 11",
       "Địa lí 11",
       "Tiếng Anh 11",
       "GD KT & PL 11",
@@ -433,19 +446,53 @@
     ];
 
     const defaultCards = [
-      { id: 1, subject: "Toán 11", front: "Đạo hàm của sin(x) là gì?", back: "(sin x)' = cos x" },
-      { id: 2, subject: "Vật lí 11", front: "Chu kỳ dao động điều hòa T liên hệ với tần số góc ω thế nào?", back: "T = 2π / ω" },
-      { id: 3, subject: "Hóa học 11", front: "Công thức chung của ankan là gì?", back: "CnH2n+2 (với n ≥ 1)" },
-      { id: 4, subject: "Sinh học 11", front: "Quá trình quang hợp diễn ra chủ yếu ở bào quan nào?", back: "Lục lạp" },
-      { id: 5, subject: "Ngữ văn 11", front: "Thơ trữ tình chú trọng điều gì nhất?", back: "Cảm xúc, tâm trạng và rung động nội tâm của nhân vật trữ tình" },
-      { id: 6, subject: "Lịch sử 11", front: "Cách mạng tháng Mười Nga diễn ra năm nào?", back: "Năm 1917" },
-      { id: 7, subject: "Địa lí 11", front: "Dân số thế giới tăng nhanh chủ yếu do yếu tố nào?", back: "Tỷ suất sinh thô và chênh lệch giữa tỷ suất sinh - tỷ suất tử" },
-      { id: 8, subject: "Tiếng Anh 11", front: "'used to + V_inf' dùng để làm gì?", back: "Diễn tả thói quen hoặc trạng thái từng có trong quá khứ" },
-      { id: 9, subject: "GD KT & PL 11", front: "Cạnh tranh lành mạnh trong kinh tế mang lại lợi ích gì?", back: "Thúc đẩy đổi mới, nâng cao chất lượng và lợi ích cho người tiêu dùng" },
-      { id: 10, subject: "Tin học 11", front: "Hệ quản trị cơ sở dữ liệu (DBMS) giúp làm gì?", back: "Tạo, lưu trữ, cập nhật, truy vấn và bảo mật dữ liệu an toàn" }
+      { id: 1, subject: "Lịch sử 11", front: "Cách mạng tháng Mười Nga diễn ra năm nào?", back: "Năm 1917" },
+      { id: 2, subject: "Lịch sử 11", front: "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết (Liên Xô) thành lập năm nào?", back: "Tháng 12/1922" },
+      { id: 3, subject: "Lịch sử 11", front: "Chiến tranh thế giới thứ nhất bùng nổ và kết thúc vào những năm nào?", back: "1914 - 1918" },
+      { id: 4, subject: "Toán 11", front: "Đạo hàm của sin(x) là gì?", back: "(sin x)' = cos x" },
+      { id: 5, subject: "Vật lí 11", front: "Chu kỳ dao động điều hòa T liên hệ với tần số góc ω thế nào?", back: "T = 2π / ω" },
+      { id: 6, subject: "Hóa học 11", front: "Công thức chung của ankan là gì?", back: "CnH2n+2 (với n ≥ 1)" },
+      { id: 7, subject: "Sinh học 11", front: "Quá trình quang hợp diễn ra chủ yếu ở bào quan nào?", back: "Lục lạp" },
+      { id: 8, subject: "Ngữ văn 11", front: "Thơ trữ tình chú trọng điều gì nhất?", back: "Cảm xúc, tâm trạng và rung động nội tâm của nhân vật trữ tình" },
+      { id: 9, subject: "Địa lí 11", front: "Dân số thế giới tăng nhanh chủ yếu do yếu tố nào?", back: "Tỷ suất sinh thô và chênh lệch giữa tỷ suất sinh - tỷ suất tử" },
+      { id: 10, subject: "Tiếng Anh 11", front: "'used to + V_inf' dùng để làm gì?", back: "Diễn tả thói quen hoặc trạng thái từng có trong quá khứ" },
+      { id: 11, subject: "GD KT & PL 11", front: "Cạnh tranh lành mạnh trong kinh tế mang lại lợi ích gì?", back: "Thúc đẩy đổi mới, nâng cao chất lượng và lợi ích cho người tiêu dùng" },
+      { id: 12, subject: "Tin học 11", front: "Hệ quản trị cơ sở dữ liệu (DBMS) giúp làm gì?", back: "Tạo, lưu trữ, cập nhật, truy vấn và bảo mật dữ liệu an toàn" }
     ];
 
     const defaultQuizzes = [
+      {
+        id: 201,
+        subject: "Lịch sử 11",
+        question: "Cách mạng tháng Mười Nga năm 1917 đã lật đổ chính quyền nào?",
+        options: ["Chính phủ tư sản lâm thời", "Chế độ quân chủ chuyên chế Nga hoàng", "Chính quyền Xô viết", "Phát xít Đức"],
+        answer: 0,
+        explain: "Cách mạng tháng Mười Nga lật đổ Chính phủ tư sản lâm thời, lập nên nhà nước Xô viết."
+      },
+      {
+        id: 202,
+        subject: "Lịch sử 11",
+        question: "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết (Liên Xô) chính thức được thành lập vào thời gian nào?",
+        options: ["Tháng 10/1917", "Tháng 12/1922", "Tháng 9/1939", "Tháng 5/1945"],
+        answer: 1,
+        explain: "Đại hội lần thứ nhất các Xô viết toàn Liên bang (12/1922) thông qua tuyên ngôn thành lập Liên Xô."
+      },
+      {
+        id: 203,
+        subject: "Lịch sử 11",
+        question: "Chiến tranh thế giới thứ nhất diễn ra trong khoảng thời gian nào?",
+        options: ["1914 - 1918", "1939 - 1945", "1904 - 1905", "1945 - 1954"],
+        answer: 0,
+        explain: "Mốc nhớ nhanh: Thế chiến I là 1914 - 1918, Thế chiến II là 1939 - 1945."
+      },
+      {
+        id: 204,
+        subject: "Lịch sử 11",
+        question: "Sự kiện nào đánh dấu bước ngoặt mở đầu thời kỳ hiện đại trong lịch sử thế giới?",
+        options: ["Cách mạng tháng Mười Nga năm 1917", "Cách mạng công nghiệp lần thứ nhất", "Chiến tranh lạnh kết thúc", "Khởi nghĩa Lam Sơn"],
+        answer: 0,
+        explain: "Cách mạng tháng Mười Nga năm 1917 thường được lấy làm mốc mở đầu lịch sử thế giới hiện đại."
+      },
       {
         id: 101,
         subject: "Toán 11",
@@ -490,14 +537,6 @@
         ],
         answer: 1,
         explain: "Nghị luận tập trung làm rõ vấn đề bằng luận điểm, lý lẽ và dẫn chứng."
-      },
-      {
-        id: 106,
-        subject: "Lịch sử 11",
-        question: "Cách mạng tháng Mười Nga bùng nổ vào năm nào?",
-        options: ["1905", "1914", "1917", "1921"],
-        answer: 2,
-        explain: "Cách mạng tháng Mười Nga diễn ra năm 1917 do Đảng Bônsêvích lãnh đạo."
       },
       {
         id: 107,
@@ -549,11 +588,11 @@
       "Tuyệt vời, bạn đang nhớ bài dần rồi đấy."
     ];
 
-    let cards = JSON.parse(localStorage.getItem("noitru_cards_v21")) || defaultCards;
-    let quizzes = JSON.parse(localStorage.getItem("noitru_quizzes_v21")) || defaultQuizzes;
-    let wrongIds = JSON.parse(localStorage.getItem("noitru_wrong_v2")) || [];
-    let xp = Number(localStorage.getItem("noitru_xp_v2") || 0);
-    let streak = Number(localStorage.getItem("noitru_streak_v2") || 0);
+    let cards = JSON.parse(localStorage.getItem("noitru_cards_v23")) || defaultCards;
+    let quizzes = JSON.parse(localStorage.getItem("noitru_quizzes_v23")) || defaultQuizzes;
+    let wrongIds = JSON.parse(localStorage.getItem("noitru_wrong_v23")) || [];
+    let xp = Number(localStorage.getItem("noitru_xp_v23") || 50);
+    let streak = Number(localStorage.getItem("noitru_streak_v23") || 0);
 
     let quizPool = [];
     let quizIdx = 0;
@@ -564,11 +603,11 @@
     let isFlipped = false;
 
     function saveAll() {
-      localStorage.setItem("noitru_cards_v21", JSON.stringify(cards));
-      localStorage.setItem("noitru_quizzes_v21", JSON.stringify(quizzes));
-      localStorage.setItem("noitru_wrong_v2", JSON.stringify(wrongIds));
-      localStorage.setItem("noitru_xp_v2", String(xp));
-      localStorage.setItem("noitru_streak_v2", String(streak));
+      localStorage.setItem("noitru_cards_v23", JSON.stringify(cards));
+      localStorage.setItem("noitru_quizzes_v23", JSON.stringify(quizzes));
+      localStorage.setItem("noitru_wrong_v23", JSON.stringify(wrongIds));
+      localStorage.setItem("noitru_xp_v23", String(xp));
+      localStorage.setItem("noitru_streak_v23", String(streak));
     }
 
     function renderGameBar() {
@@ -607,8 +646,8 @@
       const select = document.getElementById("subjectFilter");
       const currentVal = select.value;
       const extraSubjects = [...new Set([...quizzes.map(q => q.subject), ...cards.map(c => c.subject)])]
-        .filter(s => !CORE_SUBJECTS_11.includes(s));
-      const subjects = [...CORE_SUBJECTS_11, ...extraSubjects];
+        .filter(s => !PRIORITY_SUBJECTS_11.includes(s));
+      const subjects = [...PRIORITY_SUBJECTS_11, ...extraSubjects];
 
       select.innerHTML = `<option value="ALL">Tất cả các môn (${subjects.length} môn)</option>`;
       subjects.forEach(sub => {
@@ -660,7 +699,6 @@
       renderQuiz();
     }
 
-    // Tự tạo câu hỏi trắc nghiệm mới từ kho Thẻ nhớ
     function autoGenerateFromCards() {
       if (cards.length < 2) {
         alert("Cần ít nhất 2 thẻ ghi nhớ để tự tạo câu hỏi trắc nghiệm có đáp án gây nhiễu.");
@@ -685,8 +723,8 @@
 
       const fallbackPool = [
         "Không có đáp án đúng trong các lựa chọn này",
-        "Chỉ đúng khi hệ số bằng 0",
-        "Đáp án ngược lại so với khái niệm gốc"
+        "Mốc thời gian hoặc khái niệm khác không liên quan",
+        "Đáp án ngược lại so với nội dung gốc"
       ];
       while (distractors.length < 3) {
         const fb = fallbackPool[distractors.length];
@@ -713,7 +751,6 @@
       updateSubjectOptions();
       renderManageQuizList();
 
-      // Đưa câu vừa tự tạo lên làm câu hiện tại để bạn thử ngay
       const subNow = document.getElementById("subjectFilter").value;
       if (subNow === "ALL" || subNow === newQ.subject) {
         quizPool = [newQ, ...quizPool.filter(q => q.id !== newQ.id)];
