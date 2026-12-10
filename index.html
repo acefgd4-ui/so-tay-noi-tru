@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sổ Tay Nội Trú - Tầng 2</title>
+  <title>Sổ Tay Nội Trú - AI Gợi Hướng</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -122,8 +122,8 @@
 
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
       background: var(--tab-bg);
       padding: 4px;
       border-radius: 13px;
@@ -131,11 +131,11 @@
     }
 
     .tab-btn {
-      padding: 10px 6px;
+      padding: 9px 4px;
       border: none;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
       background: transparent;
       color: var(--subtext);
@@ -172,7 +172,7 @@
     }
 
     .card-box {
-      min-height: 215px;
+      min-height: 205px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -201,10 +201,10 @@
     .btn {
       flex: 1;
       min-width: 0;
-      padding: 12px 12px;
+      padding: 12px 10px;
       border: none;
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -240,12 +240,7 @@
       flex-shrink: 0;
     }
 
-    .wrong-toggle input {
-      width: auto;
-      margin: 0;
-      flex-shrink: 0;
-    }
-
+    .wrong-toggle input { width: auto; margin: 0; flex-shrink: 0; }
     .quiz-q { font-size: 17px; font-weight: 600; line-height: 1.5; margin-bottom: 14px; white-space: pre-line; }
 
     .option-btn {
@@ -265,35 +260,24 @@
       gap: 10px;
     }
 
-    .option-btn.correct {
-      background: var(--success-soft);
-      border-color: var(--success);
-      color: var(--success);
-      font-weight: 700;
-    }
-
-    .option-btn.wrong {
-      background: var(--danger-soft);
-      border-color: var(--danger);
-      color: var(--danger);
-      font-weight: 700;
-    }
+    .option-btn.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .option-btn.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); font-weight: 700; }
 
     .feedback-box {
       margin-top: 10px;
       padding: 12px 14px;
       border-radius: 12px;
       font-size: 13.5px;
-      line-height: 1.5;
+      line-height: 1.55;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      white-space: pre-line;
     }
 
     .feedback-good { border-color: var(--success); background: var(--success-soft); color: var(--text); }
     .feedback-bad { border-color: var(--danger); background: var(--danger-soft); color: var(--text); }
 
     .opt-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
     .item-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -302,17 +286,8 @@
       margin-bottom: 10px;
       box-shadow: var(--shadow);
     }
-
     .item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
-    .small-btn {
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: none;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
+    .small-btn { padding: 5px 10px; border-radius: 8px; border: none; font-size: 12px; font-weight: 600; cursor: pointer; }
     .del-btn { background: var(--danger-soft); color: var(--danger); }
     .ok-btn { background: var(--success-soft); color: var(--success); }
     .hidden { display: none; }
@@ -323,7 +298,7 @@
     <div class="top-bar">
       <div>
         <h1>Sổ Tay Nội Trú</h1>
-        <div class="sub">Tầng 2 • Sử 11, Tự nhiên & tự tạo đề nhẹ</div>
+        <div class="sub">AI gợi hướng đi • Tự tạo câu • Sử & Tự nhiên</div>
       </div>
       <div class="theme-controls">
         <button class="dark-btn" id="darkToggle" onclick="toggleDarkMode()">🌙 Chế độ tối</button>
@@ -342,15 +317,17 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('quiz', this)">🎯 Luyện tập</button>
-      <button class="tab-btn" onclick="switchTab('flashcard', this)">🃏 Thẻ nhớ</button>
-      <button class="tab-btn" onclick="switchTab('add', this)">➕ Tạo & Quản lý</button>
+      <button class="tab-btn active" onclick="switchTab('quiz', this)">🎯 Luyện</button>
+      <button class="tab-btn" onclick="switchTab('ai', this)">🤖 AI Hướng</button>
+      <button class="tab-btn" onclick="switchTab('flashcard', this)">🃏 Thẻ</button>
+      <button class="tab-btn" onclick="switchTab('add', this)">➕ Thêm</button>
     </div>
 
     <select id="subjectFilter" onchange="onFilterChange()">
       <option value="ALL">Tất cả các môn</option>
     </select>
 
+    <!-- TAB 1: LUYỆN TẬP -->
     <div id="quizView">
       <div class="quiz-box">
         <div class="quiz-top">
@@ -360,7 +337,6 @@
             <span>Hay sai (<span id="wrongCount">0</span>)</span>
           </label>
         </div>
-
         <div class="quiz-q" id="quizQuestion">Đang tải câu hỏi...</div>
         <div id="quizOptions"></div>
         <div id="quizFeedback" class="feedback-box hidden"></div>
@@ -371,11 +347,37 @@
         <button class="btn btn-secondary" onclick="generateMiniSet(5)">🎲 Đề 5 câu</button>
       </div>
       <div class="nav-row">
-        <button class="btn btn-soft" onclick="autoGenerateFromCards()">⚡ Tự tạo câu từ Thẻ nhớ</button>
+        <button class="btn btn-soft" onclick="autoGenerateFromCards()">⚡ Tạo câu từ Thẻ nhớ</button>
       </div>
       <div style="text-align:center; font-size:12.5px; color:var(--subtext);" id="quizCounter">0 / 0</div>
     </div>
 
+    <!-- TAB 2: AI CHỈ ĐƯA HƯỚNG ĐI & TỰ TẠO CÂU HỎI -->
+    <div id="aiView" class="hidden">
+      <div class="panel">
+        <div style="font-weight:700; margin-bottom:6px;">🧭 Hỏi AI (Chỉ đưa hướng đi, không giải đáp án)</div>
+        <div style="font-size:12.5px; color:var(--subtext); margin-bottom:10px; line-height:1.45;">
+          Nhập bài tập, mốc sự kiện hoặc khái niệm bạn đang vướng. AI sẽ chỉ gợi ý hướng tư duy và bước đầu để bạn tự giải.
+        </div>
+        <textarea id="aiPromptInput" rows="3" placeholder="VD: Làm sao tìm đạo hàm của sin(2x) mà không nhầm dấu? Hoặc: Cách mạng tháng Mười Nga 1917 có ý nghĩa gì?"></textarea>
+        <div class="nav-row">
+          <button class="btn btn-primary" onclick="askAiForDirection()">🧭 Chỉ đưa hướng đi</button>
+          <button class="btn btn-soft" onclick="askAiCreateQuiz()">✨ AI tự tạo câu hỏi</button>
+        </div>
+        <div id="aiResultBox" class="feedback-box hidden"></div>
+      </div>
+
+      <div class="panel">
+        <div style="font-weight:700; margin-bottom:6px;">🔑 Kết nối Gemini API (Lưu trên máy bạn)</div>
+        <div style="font-size:12.5px; color:var(--subtext); margin-bottom:8px; line-height:1.45;">
+          Dán API key từ Google AI Studio để AI tự sinh câu hỏi mới & gợi hướng linh hoạt. Nếu chưa có key hoặc đang offline, mục "Tạo câu từ Thẻ nhớ" vẫn hoạt động bình thường.
+        </div>
+        <input type="password" id="geminiApiKeyInput" placeholder="Dán Gemini API Key của bạn vào đây..." />
+        <button class="btn btn-secondary" style="width:100%;" onclick="saveApiKey()">Lưu API Key trên điện thoại</button>
+      </div>
+    </div>
+
+    <!-- TAB 3: THẺ GHI NHỚ -->
     <div id="flashcardView" class="hidden">
       <div class="card-box" onclick="flipCard()">
         <span class="pill" id="cardSubject">Môn học</span>
@@ -389,15 +391,8 @@
       <div style="text-align:center; font-size:12.5px; color:var(--subtext);" id="cardCounter">0 / 0</div>
     </div>
 
+    <!-- TAB 4: THÊM & QUẢN LÝ -->
     <div id="addView" class="hidden">
-      <div class="panel">
-        <div style="font-weight:700; margin-bottom:6px;">⚡ Tự động tạo câu trắc nghiệm từ Thẻ nhớ</div>
-        <div style="font-size:13px; color:var(--subtext); margin-bottom:10px; line-height:1.45;">
-          Công cụ sẽ tự lấy các thẻ ghi nhớ bạn đã lưu để tạo câu hỏi trắc nghiệm mới, kèm đáp án gây nhiễu tự động.
-        </div>
-        <button class="btn btn-primary" style="width:100%;" onclick="autoGenerateFromCards()">Tạo câu hỏi ngay từ Thẻ nhớ</button>
-      </div>
-
       <div class="panel">
         <div style="font-weight:700; margin-bottom:10px;">+ Tự thêm câu trắc nghiệm mới</div>
         <input type="text" id="qSubject" placeholder="Môn học (VD: Lịch sử 11, Toán 11, Vật lí 11...)" />
@@ -433,31 +428,17 @@
 
   <script>
     const PRIORITY_SUBJECTS_11 = [
-      "Lịch sử 11",
-      "Toán 11",
-      "Vật lí 11",
-      "Hóa học 11",
-      "Sinh học 11",
-      "Ngữ văn 11",
-      "Địa lí 11",
-      "Tiếng Anh 11",
-      "GD KT & PL 11",
-      "Tin học 11"
+      "Lịch sử 11", "Toán 11", "Vật lí 11", "Hóa học 11", "Sinh học 11",
+      "Ngữ văn 11", "Địa lí 11", "Tiếng Anh 11", "GD KT & PL 11", "Tin học 11"
     ];
 
     const defaultCards = [
       { id: 1, subject: "Lịch sử 11", front: "Cách mạng tháng Mười Nga diễn ra năm nào?", back: "Năm 1917" },
-      { id: 2, subject: "Lịch sử 11", front: "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết (Liên Xô) thành lập năm nào?", back: "Tháng 12/1922" },
-      { id: 3, subject: "Lịch sử 11", front: "Chiến tranh thế giới thứ nhất bùng nổ và kết thúc vào những năm nào?", back: "1914 - 1918" },
-      { id: 4, subject: "Toán 11", front: "Đạo hàm của sin(x) là gì?", back: "(sin x)' = cos x" },
-      { id: 5, subject: "Vật lí 11", front: "Chu kỳ dao động điều hòa T liên hệ với tần số góc ω thế nào?", back: "T = 2π / ω" },
-      { id: 6, subject: "Hóa học 11", front: "Công thức chung của ankan là gì?", back: "CnH2n+2 (với n ≥ 1)" },
-      { id: 7, subject: "Sinh học 11", front: "Quá trình quang hợp diễn ra chủ yếu ở bào quan nào?", back: "Lục lạp" },
-      { id: 8, subject: "Ngữ văn 11", front: "Thơ trữ tình chú trọng điều gì nhất?", back: "Cảm xúc, tâm trạng và rung động nội tâm của nhân vật trữ tình" },
-      { id: 9, subject: "Địa lí 11", front: "Dân số thế giới tăng nhanh chủ yếu do yếu tố nào?", back: "Tỷ suất sinh thô và chênh lệch giữa tỷ suất sinh - tỷ suất tử" },
-      { id: 10, subject: "Tiếng Anh 11", front: "'used to + V_inf' dùng để làm gì?", back: "Diễn tả thói quen hoặc trạng thái từng có trong quá khứ" },
-      { id: 11, subject: "GD KT & PL 11", front: "Cạnh tranh lành mạnh trong kinh tế mang lại lợi ích gì?", back: "Thúc đẩy đổi mới, nâng cao chất lượng và lợi ích cho người tiêu dùng" },
-      { id: 12, subject: "Tin học 11", front: "Hệ quản trị cơ sở dữ liệu (DBMS) giúp làm gì?", back: "Tạo, lưu trữ, cập nhật, truy vấn và bảo mật dữ liệu an toàn" }
+      { id: 2, subject: "Lịch sử 11", front: "Liên Xô thành lập năm nào?", back: "Tháng 12/1922" },
+      { id: 3, subject: "Toán 11", front: "Đạo hàm của sin(x) là gì?", back: "(sin x)' = cos x" },
+      { id: 4, subject: "Vật lí 11", front: "Chu kỳ dao động điều hòa T liên hệ với tần số góc ω thế nào?", back: "T = 2π / ω" },
+      { id: 5, subject: "Hóa học 11", front: "Công thức chung của ankan là gì?", back: "CnH2n+2 (với n ≥ 1)" },
+      { id: 6, subject: "Sinh học 11", front: "Quang hợp diễn ra chủ yếu ở bào quan nào?", back: "Lục lạp" }
     ];
 
     const defaultQuizzes = [
@@ -467,31 +448,15 @@
         question: "Cách mạng tháng Mười Nga năm 1917 đã lật đổ chính quyền nào?",
         options: ["Chính phủ tư sản lâm thời", "Chế độ quân chủ chuyên chế Nga hoàng", "Chính quyền Xô viết", "Phát xít Đức"],
         answer: 0,
-        explain: "Cách mạng tháng Mười Nga lật đổ Chính phủ tư sản lâm thời, lập nên nhà nước Xô viết."
+        explain: "Cách mạng tháng Mười Nga lật đổ Chính phủ tư sản lâm thời, lập nhà nước Xô viết."
       },
       {
         id: 202,
         subject: "Lịch sử 11",
-        question: "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết (Liên Xô) chính thức được thành lập vào thời gian nào?",
+        question: "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết (Liên Xô) thành lập vào thời gian nào?",
         options: ["Tháng 10/1917", "Tháng 12/1922", "Tháng 9/1939", "Tháng 5/1945"],
         answer: 1,
-        explain: "Đại hội lần thứ nhất các Xô viết toàn Liên bang (12/1922) thông qua tuyên ngôn thành lập Liên Xô."
-      },
-      {
-        id: 203,
-        subject: "Lịch sử 11",
-        question: "Chiến tranh thế giới thứ nhất diễn ra trong khoảng thời gian nào?",
-        options: ["1914 - 1918", "1939 - 1945", "1904 - 1905", "1945 - 1954"],
-        answer: 0,
-        explain: "Mốc nhớ nhanh: Thế chiến I là 1914 - 1918, Thế chiến II là 1939 - 1945."
-      },
-      {
-        id: 204,
-        subject: "Lịch sử 11",
-        question: "Sự kiện nào đánh dấu bước ngoặt mở đầu thời kỳ hiện đại trong lịch sử thế giới?",
-        options: ["Cách mạng tháng Mười Nga năm 1917", "Cách mạng công nghiệp lần thứ nhất", "Chiến tranh lạnh kết thúc", "Khởi nghĩa Lam Sơn"],
-        answer: 0,
-        explain: "Cách mạng tháng Mười Nga năm 1917 thường được lấy làm mốc mở đầu lịch sử thế giới hiện đại."
+        explain: "Đại hội các Xô viết toàn Liên bang tháng 12/1922 tuyên bố thành lập Liên Xô."
       },
       {
         id: 101,
@@ -499,15 +464,15 @@
         question: "Đạo hàm của hàm số y = sin(x) là biểu thức nào?",
         options: ["cos(x)", "-cos(x)", "sin(x)", "-sin(x)"],
         answer: 0,
-        explain: "Mẹo nhớ nhanh: đạo hàm của sin ra dương cos."
+        explain: "Đạo hàm của sin ra dương cos."
       },
       {
         id: 102,
         subject: "Vật lí 11",
-        question: "Trong dao động điều hòa, đại lượng nào biến thiên điều hòa cùng pha với li độ x?",
-        options: ["Vận tốc v", "Gia tốc a", "Lực kéo về F", "Cơ năng W"],
+        question: "Trong dao động điều hòa, lực kéo về F biến thiên cùng pha với đại lượng nào?",
+        options: ["Vận tốc v", "Gia tốc a", "Li độ x", "Cơ năng W"],
         answer: 2,
-        explain: "Lực kéo về F = -kx cùng pha với li độ x; còn gia tốc a ngược pha với x."
+        explain: "Lực kéo về F = -kx cùng pha với li độ x."
       },
       {
         id: 103,
@@ -515,70 +480,15 @@
         question: "Hydrocacbon no, mạch hở (ankan) có công thức tổng quát là gì?",
         options: ["CnH2n", "CnH2n+2", "CnH2n-2", "CnH2n+1OH"],
         answer: 1,
-        explain: "Ankan no mạch hở nên công thức chung là CnH2n+2 (n ≥ 1)."
+        explain: "Ankan no mạch hở có công thức CnH2n+2 (n ≥ 1)."
       },
       {
         id: 104,
         subject: "Sinh học 11",
-        question: "Pha sáng của quang hợp diễn ra ở vị trí nào trong lục lạp?",
+        question: "Pha sáng của quang hợp diễn ra ở đâu trong lục lạp?",
         options: ["Chất nền (stroma)", "Màng tilacoit", "Nhân tế bào", "Ti thể"],
         answer: 1,
-        explain: "Pha sáng xảy ra trên màng tilacoit, tạo ra ATP và NADPH."
-      },
-      {
-        id: 105,
-        subject: "Ngữ văn 11",
-        question: "Đặc trưng nổi bật của văn bản nghị luận là gì?",
-        options: [
-          "Kể chuỗi sự kiện có nhân vật và cốt truyện",
-          "Trình bày luận điểm, lý lẽ và bằng chứng để thuyết phục",
-          "Miêu tả chi tiết ngoại hình nhân vật",
-          "Chia dòng, chia khổ theo vần điệu"
-        ],
-        answer: 1,
-        explain: "Nghị luận tập trung làm rõ vấn đề bằng luận điểm, lý lẽ và dẫn chứng."
-      },
-      {
-        id: 107,
-        subject: "Địa lí 11",
-        question: "Tháp dân số có đáy rộng, đỉnh nhọn thường phản ánh đặc điểm nào?",
-        options: [
-          "Dân số già hóa nhanh, tỷ lệ sinh rất thấp",
-          "Tỷ lệ trẻ em cao, cơ cấu dân số trẻ",
-          "Không có người trong độ tuổi lao động",
-          "Tỷ lệ đô thị hóa đạt 100%"
-        ],
-        answer: 1,
-        explain: "Đáy rộng cho thấy nhóm tuổi trẻ chiếm tỷ trọng lớn."
-      },
-      {
-        id: 108,
-        subject: "Tiếng Anh 11",
-        question: "Chọn đáp án đúng: 'She used ___ up early when she lived in the dorm.'",
-        options: ["get", "to get", "getting", "got"],
-        answer: 1,
-        explain: "Cấu trúc 'used to + động từ nguyên mẫu' chỉ thói quen trong quá khứ."
-      },
-      {
-        id: 109,
-        subject: "GD KT & PL 11",
-        question: "Chủ thể nào đóng vai trò trung gian kết nối người sản xuất với người tiêu dùng?",
-        options: ["Chủ thể trung gian", "Chủ thể tiêu dùng", "Chủ thể nhà nước", "Chủ thể xuất khẩu"],
-        answer: 0,
-        explain: "Chủ thể trung gian giúp hàng hóa lưu thông thuận lợi từ nơi sản xuất đến nơi tiêu dùng."
-      },
-      {
-        id: 110,
-        subject: "Tin học 11",
-        question: "Khóa chính (Primary Key) trong bảng cơ sở dữ liệu có đặc điểm nào?",
-        options: [
-          "Cho phép trùng lặp mọi giá trị",
-          "Dùng để nhận diện duy nhất mỗi bản ghi trong bảng",
-          "Chỉ dùng cho cột chứa hình ảnh",
-          "Tự động xóa dữ liệu mỗi ngày"
-        ],
-        answer: 1,
-        explain: "Mỗi giá trị khóa chính là duy nhất để phân biệt từng dòng (bản ghi) trong bảng."
+        explain: "Pha sáng xảy ra trên màng tilacoit."
       }
     ];
 
@@ -588,11 +498,11 @@
       "Tuyệt vời, bạn đang nhớ bài dần rồi đấy."
     ];
 
-    let cards = JSON.parse(localStorage.getItem("noitru_cards_v23")) || defaultCards;
-    let quizzes = JSON.parse(localStorage.getItem("noitru_quizzes_v23")) || defaultQuizzes;
-    let wrongIds = JSON.parse(localStorage.getItem("noitru_wrong_v23")) || [];
-    let xp = Number(localStorage.getItem("noitru_xp_v23") || 50);
-    let streak = Number(localStorage.getItem("noitru_streak_v23") || 0);
+    let cards = JSON.parse(localStorage.getItem("noitru_cards_v24")) || defaultCards;
+    let quizzes = JSON.parse(localStorage.getItem("noitru_quizzes_v24")) || defaultQuizzes;
+    let wrongIds = JSON.parse(localStorage.getItem("noitru_wrong_v24")) || [];
+    let xp = Number(localStorage.getItem("noitru_xp_v24") || 50);
+    let streak = Number(localStorage.getItem("noitru_streak_v24") || 0);
 
     let quizPool = [];
     let quizIdx = 0;
@@ -603,11 +513,109 @@
     let isFlipped = false;
 
     function saveAll() {
-      localStorage.setItem("noitru_cards_v23", JSON.stringify(cards));
-      localStorage.setItem("noitru_quizzes_v23", JSON.stringify(quizzes));
-      localStorage.setItem("noitru_wrong_v23", JSON.stringify(wrongIds));
-      localStorage.setItem("noitru_xp_v23", String(xp));
-      localStorage.setItem("noitru_streak_v23", String(streak));
+      localStorage.setItem("noitru_cards_v24", JSON.stringify(cards));
+      localStorage.setItem("noitru_quizzes_v24", JSON.stringify(quizzes));
+      localStorage.setItem("noitru_wrong_v24", JSON.stringify(wrongIds));
+      localStorage.setItem("noitru_xp_v24", String(xp));
+      localStorage.setItem("noitru_streak_v24", String(streak));
+    }
+
+    function saveApiKey() {
+      const val = document.getElementById("geminiApiKeyInput").value.trim();
+      localStorage.setItem("noitru_gemini_key", val);
+      alert(val ? "Đã lưu API Key trên trình duyệt của bạn!" : "Đã xóa API Key.");
+    }
+
+    function getApiKey() {
+      return (document.getElementById("geminiApiKeyInput").value || localStorage.getItem("noitru_gemini_key") || "").trim();
+    }
+
+    async function callGemini(systemRule, userContent) {
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        return { error: "Bạn chưa dán Gemini API Key. Hãy nhập key ở mục bên dưới để AI tự gọi lên mạng trả lời nhé!" };
+      }
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemRule }] },
+          contents: [{ parts: [{ text: userContent }] }]
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        return { error: data?.error?.message || "Lỗi kết nối Gemini API." };
+      }
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      return { text };
+    }
+
+    async function askAiForDirection() {
+      const prompt = document.getElementById("aiPromptInput").value.trim();
+      const sub = document.getElementById("subjectFilter").value;
+      const box = document.getElementById("aiResultBox");
+      if (!prompt) {
+        alert("Bạn hãy nhập câu hỏi hoặc bài tập cần gợi hướng trước nhé.");
+        return;
+      }
+      box.className = "feedback-box";
+      box.classList.remove("hidden");
+      box.innerText = "🧭 AI đang suy nghĩ hướng đi cho bạn...";
+
+      const rule = "Bạn là gia sư hỗ trợ học sinh lớp 11 tự học. QUY TẮC BẮT BUỘC: KHÔNG bao giờ đưa đáp án cuối cùng hay lời giải hoàn chỉnh. CHỈ gợi ý 2-3 bước tư duy, công thức hoặc mốc kiến thức cần nhớ để học sinh tự làm tiếp. Viết ngắn gọn, thân thiện bằng tiếng Việt.";
+      const result = await callGemini(rule, `Môn: ${sub === "ALL" ? "Tự chọn lớp 11" : sub}\nVấn đề của học sinh: ${prompt}`);
+      if (result.error) {
+        box.className = "feedback-box feedback-bad";
+        box.innerText = result.error;
+      } else {
+        box.className = "feedback-box feedback-good";
+        box.innerText = result.text;
+      }
+    }
+
+    async function askAiCreateQuiz() {
+      const topic = document.getElementById("aiPromptInput").value.trim();
+      const sub = document.getElementById("subjectFilter").value;
+      const subjectName = sub === "ALL" ? "Toán 11" : sub;
+      const box = document.getElementById("aiResultBox");
+
+      box.className = "feedback-box";
+      box.classList.remove("hidden");
+      box.innerText = "✨ AI đang tự tạo câu hỏi mới...";
+
+      const rule = "Bạn tạo đúng 1 câu hỏi trắc nghiệm 4 lựa chọn cho học sinh lớp 11 bằng tiếng Việt. Chỉ trả về JSON thuần (không dùng markdown ```json), đúng cấu trúc: {\"subject\":\"...\",\"question\":\"...\",\"options\":[\"A\",\"B\",\"C\",\"D\"],\"answer\":0,\"explain\":\"...\"}";
+      const result = await callGemini(rule, `Môn: ${subjectName}. Chủ đề/yêu cầu: ${topic || "Ôn tập kiến thức trọng tâm dễ nhầm"}`);
+
+      if (result.error) {
+        box.className = "feedback-box feedback-bad";
+        box.innerText = result.error;
+        return;
+      }
+
+      try {
+        const cleaned = result.text.replace(/```json|```/g, "").trim();
+        const parsed = JSON.parse(cleaned);
+        const newQ = {
+          id: Date.now(),
+          subject: parsed.subject || subjectName,
+          question: parsed.question,
+          options: parsed.options.slice(0, 4),
+          answer: Number(parsed.answer) || 0,
+          explain: parsed.explain || ""
+        };
+        quizzes.unshift(newQ);
+        saveAll();
+        updateSubjectOptions();
+        resetQuizPool();
+        renderManageQuizList();
+        box.className = "feedback-box feedback-good";
+        box.innerText = `✅ Đã tạo & thêm câu hỏi mới (${newQ.subject}):\n"${newQ.question}"\nHãy sang tab 🎯 Luyện để thử làm nhé!`;
+      } catch (e) {
+        box.className = "feedback-box";
+        box.innerText = result.text;
+      }
     }
 
     function renderGameBar() {
@@ -621,6 +629,8 @@
       const savedTheme = localStorage.getItem("noitru_theme") || "theme-blue";
       document.body.className = savedTheme + (savedDark ? " dark-mode" : "");
       document.getElementById("darkToggle").innerText = savedDark ? "☀️ Chế độ sáng" : "🌙 Chế độ tối";
+      const savedKey = localStorage.getItem("noitru_gemini_key") || "";
+      if (savedKey) document.getElementById("geminiApiKeyInput").value = savedKey;
 
       const themeMap = ["theme-blue", "theme-green", "theme-purple", "theme-orange"];
       document.querySelectorAll(".dot").forEach((dot, idx) => {
@@ -701,7 +711,7 @@
 
     function autoGenerateFromCards() {
       if (cards.length < 2) {
-        alert("Cần ít nhất 2 thẻ ghi nhớ để tự tạo câu hỏi trắc nghiệm có đáp án gây nhiễu.");
+        alert("Cần ít nhất 2 thẻ ghi nhớ để tự tạo câu hỏi trắc nghiệm.");
         return;
       }
       const subFilter = document.getElementById("subjectFilter").value;
@@ -710,33 +720,19 @@
         ? candidates[Math.floor(Math.random() * candidates.length)]
         : cards[Math.floor(Math.random() * cards.length)];
 
-      const otherBacks = cards
-        .filter(c => c.id !== baseCard.id && c.back !== baseCard.back)
-        .map(c => c.back);
-
       const distractors = [];
-      const shuffledBacks = [...otherBacks].sort(() => Math.random() - 0.5);
-      for (const b of shuffledBacks) {
+      const otherBacks = cards.filter(c => c.id !== baseCard.id && c.back !== baseCard.back).map(c => c.back).sort(() => Math.random() - 0.5);
+      for (const b of otherBacks) {
         if (!distractors.includes(b)) distractors.push(b);
         if (distractors.length === 3) break;
       }
-
-      const fallbackPool = [
-        "Không có đáp án đúng trong các lựa chọn này",
-        "Mốc thời gian hoặc khái niệm khác không liên quan",
-        "Đáp án ngược lại so với nội dung gốc"
-      ];
+      const fallbackPool = ["Không có đáp án đúng trong các lựa chọn này", "Mốc thời gian hoặc khái niệm khác không liên quan", "Đáp án ngược lại so với nội dung gốc"];
       while (distractors.length < 3) {
         const fb = fallbackPool[distractors.length];
         if (!distractors.includes(fb) && fb !== baseCard.back) distractors.push(fb);
       }
 
-      const rawOptions = [baseCard.back, ...distractors];
-      for (let i = rawOptions.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [rawOptions[i], rawOptions[j]] = [rawOptions[j], rawOptions[i]];
-      }
-
+      const rawOptions = [baseCard.back, ...distractors].sort(() => Math.random() - 0.5);
       const newQ = {
         id: Date.now() + Math.floor(Math.random() * 100),
         subject: baseCard.subject,
@@ -750,7 +746,6 @@
       saveAll();
       updateSubjectOptions();
       renderManageQuizList();
-
       const subNow = document.getElementById("subjectFilter").value;
       if (subNow === "ALL" || subNow === newQ.subject) {
         quizPool = [newQ, ...quizPool.filter(q => q.id !== newQ.id)];
@@ -758,7 +753,7 @@
         answered = false;
         renderQuiz();
       }
-      alert(`Đã tự tạo 1 câu trắc nghiệm môn ${newQ.subject} từ Thẻ nhớ!`);
+      alert(`Đã tự tạo 1 câu môn ${newQ.subject} từ Thẻ nhớ!`);
     }
 
     function renderQuiz() {
@@ -775,16 +770,15 @@
       if (quizPool.length === 0) {
         subEl.innerText = "THÔNG BÁO";
         qEl.innerText = document.getElementById("onlyWrongBox").checked
-          ? "Chưa có câu nào nằm trong danh sách 'Hay sai'. Bạn làm rất tốt!"
-          : "Môn này chưa có câu hỏi. Hãy bấm '⚡ Tự tạo câu từ Thẻ nhớ' hoặc qua tab 'Tạo & Quản lý' để thêm nhé.";
+          ? "Chưa có câu nào nằm trong danh sách 'Hay sai'."
+          : "Môn này chưa có câu hỏi.";
         optEl.innerHTML = "";
         cntEl.innerText = "0 / 0";
         return;
       }
 
       const item = quizPool[quizIdx];
-      const isMarkedWrong = wrongIds.includes(item.id);
-      subEl.innerText = `${item.subject}${isMarkedWrong ? " • CÂU CẦN ÔN" : ""}`;
+      subEl.innerText = `${item.subject}${wrongIds.includes(item.id) ? " • CÂU CẦN ÔN" : ""}`;
       qEl.innerText = item.question;
       cntEl.innerText = `Câu ${quizIdx + 1} / ${quizPool.length}`;
 
@@ -799,11 +793,9 @@
     function selectOption(chosenIdx, btnEl) {
       if (answered || quizPool.length === 0) return;
       answered = true;
-
       const item = quizPool[quizIdx];
       const allBtns = document.querySelectorAll("#quizOptions .option-btn");
       allBtns.forEach(b => b.disabled = true);
-
       const fbEl = document.getElementById("quizFeedback");
       const explainText = item.explain ? `<br><span style="color:var(--subtext);">💡 ${item.explain}</span>` : "";
 
@@ -814,9 +806,8 @@
         wrongIds = wrongIds.filter(id => id !== item.id);
         saveAll();
         renderGameBar();
-        const msg = praiseList[streak % praiseList.length];
         fbEl.className = "feedback-box feedback-good";
-        fbEl.innerHTML = `<strong>+10 XP • ${msg}</strong>${explainText}`;
+        fbEl.innerHTML = `<strong>+10 XP • ${praiseList[streak % praiseList.length]}</strong>${explainText}`;
       } else {
         btnEl.classList.add("wrong");
         if (allBtns[item.answer]) allBtns[item.answer].classList.add("correct");
@@ -826,7 +817,7 @@
         renderGameBar();
         const letters = ["A", "B", "C", "D"];
         fbEl.className = "feedback-box feedback-bad";
-        fbEl.innerHTML = `<strong>Chưa đúng rồi! Đáp án đúng là ${letters[item.answer]}.</strong> Câu này đã lưu vào mục Hay sai.${explainText}`;
+        fbEl.innerHTML = `<strong>Đáp án đúng là ${letters[item.answer]}.</strong> Đã lưu vào Hay sai.${explainText}`;
       }
     }
 
@@ -847,34 +838,20 @@
       ];
       const answer = Number(document.getElementById("correctOpt").value);
       const explain = document.getElementById("qExplain").value.trim();
-
       if (!subject || !question || opts.some(o => !o)) {
-        alert("Bạn hãy nhập đủ Môn học, Câu hỏi và cả 4 đáp án A, B, C, D nhé!");
+        alert("Bạn hãy nhập đủ Môn học, Câu hỏi và 4 đáp án nhé!");
         return;
       }
-
-      quizzes.unshift({
-        id: Date.now(),
-        subject,
-        question,
-        options: opts,
-        answer,
-        explain
-      });
+      quizzes.unshift({ id: Date.now(), subject, question, options: opts, answer, explain });
       saveAll();
-
-      ["qText", "optA", "optB", "optC", "optD", "qExplain"].forEach(id => {
-        document.getElementById(id).value = "";
-      });
-
+      ["qText", "optA", "optB", "optC", "optD", "qExplain"].forEach(id => document.getElementById(id).value = "");
       updateSubjectOptions();
       resetQuizPool();
       renderManageQuizList();
-      alert("Đã thêm câu trắc nghiệm mới!");
+      alert("Đã thêm câu hỏi mới!");
     }
 
     function deleteQuiz(id) {
-      if (!confirm("Xóa câu hỏi này?")) return;
       quizzes = quizzes.filter(q => q.id !== id);
       wrongIds = wrongIds.filter(wid => wid !== id);
       saveAll();
@@ -896,27 +873,22 @@
       const sub = document.getElementById("subjectFilter").value;
       const list = sub === "ALL" ? quizzes : quizzes.filter(q => q.subject === sub);
       const box = document.getElementById("manageQuizList");
-
       if (list.length === 0) {
         box.innerHTML = `<div style="color:var(--subtext); font-size:13.5px;">Chưa có câu hỏi nào.</div>`;
         return;
       }
-
-      box.innerHTML = list.slice(0, 30).map(q => {
-        const isWrong = wrongIds.includes(q.id);
-        return `
-          <div class="item-card">
-            <div class="item-head">
-              <span style="font-size:12px; font-weight:700; color:var(--primary);">${q.subject}${isWrong ? " • Hay sai" : ""}</span>
-              <div style="display:flex; gap:6px;">
-                ${isWrong ? `<button class="small-btn ok-btn" onclick="clearWrongFlag(${q.id})">Đã nhớ</button>` : ""}
-                <button class="small-btn del-btn" onclick="deleteQuiz(${q.id})">Xóa</button>
-              </div>
+      box.innerHTML = list.slice(0, 25).map(q => `
+        <div class="item-card">
+          <div class="item-head">
+            <span style="font-size:12px; font-weight:700; color:var(--primary);">${q.subject}${wrongIds.includes(q.id) ? " • Hay sai" : ""}</span>
+            <div style="display:flex; gap:6px;">
+              ${wrongIds.includes(q.id) ? `<button class="small-btn ok-btn" onclick="clearWrongFlag(${q.id})">Đã nhớ</button>` : ""}
+              <button class="small-btn del-btn" onclick="deleteQuiz(${q.id})">Xóa</button>
             </div>
-            <div style="font-weight:600; font-size:14px;">${q.question}</div>
           </div>
-        `;
-      }).join("");
+          <div style="font-weight:600; font-size:14px;">${q.question}</div>
+        </div>
+      `).join("");
     }
 
     function filterCards() {
@@ -942,25 +914,9 @@
       document.getElementById("cardCounter").innerText = `Thẻ ${cardIdx + 1} / ${filteredCards.length}`;
     }
 
-    function flipCard() {
-      if (filteredCards.length === 0) return;
-      isFlipped = !isFlipped;
-      renderCard();
-    }
-
-    function nextCard() {
-      if (filteredCards.length === 0) return;
-      cardIdx = (cardIdx + 1) % filteredCards.length;
-      isFlipped = false;
-      renderCard();
-    }
-
-    function prevCard() {
-      if (filteredCards.length === 0) return;
-      cardIdx = (cardIdx - 1 + filteredCards.length) % filteredCards.length;
-      isFlipped = false;
-      renderCard();
-    }
+    function flipCard() { if (filteredCards.length) { isFlipped = !isFlipped; renderCard(); } }
+    function nextCard() { if (filteredCards.length) { cardIdx = (cardIdx + 1) % filteredCards.length; isFlipped = false; renderCard(); } }
+    function prevCard() { if (filteredCards.length) { cardIdx = (cardIdx - 1 + filteredCards.length) % filteredCards.length; isFlipped = false; renderCard(); } }
 
     function addFlashcard() {
       const subject = document.getElementById("fSubject").value.trim();
@@ -983,6 +939,7 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById("quizView").classList.toggle("hidden", tab !== "quiz");
+      document.getElementById("aiView").classList.toggle("hidden", tab !== "ai");
       document.getElementById("flashcardView").classList.toggle("hidden", tab !== "flashcard");
       document.getElementById("addView").classList.toggle("hidden", tab !== "add");
     }
