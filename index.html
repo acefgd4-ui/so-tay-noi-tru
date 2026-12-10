@@ -54,7 +54,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding: 16px 14px 36px;
+      padding: 16px 14px 40px;
     }
 
     .container { max-width: 520px; margin: 0 auto; }
@@ -92,7 +92,6 @@
     }
     .dot.active { transform: scale(1.18); box-shadow: 0 0 0 2px var(--text); }
 
-    /* Thanh giải trí nhẹ: XP & Chuỗi đúng */
     .game-bar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -118,7 +117,6 @@
 
     .streak-text { font-weight: 600; color: var(--text); }
 
-    /* Tabs */
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -191,14 +189,14 @@
     .card-text { font-size: 18px; line-height: 1.55; font-weight: 600; white-space: pre-line; }
     .card-hint { font-size: 12px; color: var(--subtext); margin-top: 14px; }
 
-    .nav-row { display: flex; gap: 10px; margin-bottom: 10px; }
+    .nav-row { display: flex; gap: 8px; margin-bottom: 8px; }
 
     .btn {
       flex: 1;
-      padding: 12px 14px;
+      padding: 12px 12px;
       border: none;
       border-radius: 12px;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -208,7 +206,6 @@
     .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
     .btn-soft { background: var(--primary-soft); color: var(--primary); }
 
-    /* Trắc nghiệm */
     .quiz-top {
       display: flex;
       justify-content: space-between;
@@ -222,13 +219,13 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: var(--text);
       cursor: pointer;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
     }
 
@@ -309,7 +306,7 @@
     <div class="top-bar">
       <div>
         <h1>Sổ Tay Nội Trú</h1>
-        <div class="sub">Tầng 2 • Học nhẹ nhàng, ôn đúng chỗ hổng</div>
+        <div class="sub">Tầng 2 • Đủ môn lớp 11 & tự tạo đề nhẹ</div>
       </div>
       <div class="theme-controls">
         <button class="dark-btn" id="darkToggle" onclick="toggleDarkMode()">🌙 Chế độ tối</button>
@@ -322,22 +319,20 @@
       </div>
     </div>
 
-    <!-- Thanh giải trí nhẹ -->
     <div class="game-bar">
       <span class="badge" id="xpBadge">⭐ 0 XP</span>
       <span class="streak-text" id="streakText">🔥 Chuỗi đúng: 0</span>
     </div>
 
-    <!-- 3 Tab chính -->
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('quiz', this)">🎯 Luyện tập</button>
       <button class="tab-btn" onclick="switchTab('flashcard', this)">🃏 Thẻ nhớ</button>
-      <button class="tab-btn" onclick="switchTab('add', this)">➕ Thêm bài</button>
+      <button class="tab-btn" onclick="switchTab('add', this)">➕ Tạo & Quản lý</button>
     </div>
 
-    <!-- Lọc môn chung -->
+    <!-- Bộ lọc đủ các môn lớp 11 -->
     <select id="subjectFilter" onchange="onFilterChange()">
-      <option value="ALL">Tất cả các môn</option>
+      <option value="ALL">Tất cả các môn (Đủ 10 môn lớp 11)</option>
     </select>
 
     <!-- TAB 1: LUYỆN TRẮC NGHIỆM -->
@@ -347,7 +342,7 @@
           <span class="pill" id="quizSubject" style="margin-bottom:0;">MÔN HỌC</span>
           <label class="wrong-toggle">
             <input type="checkbox" id="onlyWrongBox" onchange="resetQuizPool()" />
-            Chỉ câu hay sai (<span id="wrongCount">0</span>)
+            Hay sai (<span id="wrongCount">0</span>)
           </label>
         </div>
 
@@ -357,8 +352,11 @@
       </div>
 
       <div class="nav-row">
-        <button class="btn btn-primary" onclick="nextQuiz()">Câu tiếp theo →</button>
-        <button class="btn btn-secondary" onclick="shuffleQuiz()">🔀 Đảo câu</button>
+        <button class="btn btn-primary" onclick="nextQuiz()">Câu tiếp →</button>
+        <button class="btn btn-secondary" onclick="generateMiniSet(5)">🎲 Đề 5 câu</button>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-soft" onclick="autoGenerateFromCards()">⚡ Tự tạo câu từ Thẻ nhớ</button>
       </div>
       <div style="text-align:center; font-size:12.5px; color:var(--subtext);" id="quizCounter">0 / 0</div>
     </div>
@@ -377,12 +375,20 @@
       <div style="text-align:center; font-size:12.5px; color:var(--subtext);" id="cardCounter">0 / 0</div>
     </div>
 
-    <!-- TAB 3: THÊM BÀI & QUẢN LÝ -->
+    <!-- TAB 3: TỰ TẠO & QUẢN LÝ -->
     <div id="addView" class="hidden">
       <div class="panel">
-        <div style="font-weight:700; margin-bottom:10px;">+ Thêm câu hỏi trắc nghiệm mới</div>
-        <input type="text" id="qSubject" placeholder="Môn học (VD: Toán 11, Hóa 11, Sử 11...)" />
-        <textarea id="qText" rows="2" placeholder="Nội dung câu hỏi dễ hiểu..."></textarea>
+        <div style="font-weight:700; margin-bottom:6px;">⚡ Tự động tạo câu trắc nghiệm từ Thẻ nhớ</div>
+        <div style="font-size:13px; color:var(--subtext); margin-bottom:10px; line-height:1.45;">
+          Công cụ sẽ tự lấy các thẻ ghi nhớ bạn đã lưu để tạo câu hỏi trắc nghiệm mới, kèm đáp án gây nhiễu tự động.
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="autoGenerateFromCards()">Tạo câu hỏi ngay từ Thẻ nhớ</button>
+      </div>
+
+      <div class="panel">
+        <div style="font-weight:700; margin-bottom:10px;">+ Tự thêm câu trắc nghiệm mới</div>
+        <input type="text" id="qSubject" placeholder="Môn học (VD: Toán 11, Vật lí 11, Hóa học 11...)" />
+        <textarea id="qText" rows="2" placeholder="Nội dung câu hỏi..."></textarea>
         <div class="opt-grid-2">
           <input type="text" id="optA" placeholder="Đáp án A" style="margin-bottom:8px;" />
           <input type="text" id="optB" placeholder="Đáp án B" style="margin-bottom:8px;" />
@@ -395,8 +401,8 @@
           <option value="2">Đáp án đúng là: C</option>
           <option value="3">Đáp án đúng là: D</option>
         </select>
-        <input type="text" id="qExplain" placeholder="Giải thích ngắn gọn (VD: Vì đạo hàm của sin là cos)" />
-        <button class="btn btn-primary" style="width:100%;" onclick="addQuizQuestion()">Lưu câu trắc nghiệm</button>
+        <input type="text" id="qExplain" placeholder="Giải thích ngắn gọn (tùy chọn)" />
+        <button class="btn btn-soft" style="width:100%;" onclick="addQuizQuestion()">Lưu câu trắc nghiệm</button>
       </div>
 
       <div class="panel">
@@ -404,7 +410,7 @@
         <input type="text" id="fSubject" placeholder="Môn học" />
         <input type="text" id="fFront" placeholder="Mặt trước (Câu hỏi / Công thức)" />
         <textarea id="fBack" rows="2" placeholder="Mặt sau (Đáp án / Ý chính)"></textarea>
-        <button class="btn btn-soft" style="width:100%;" onclick="addFlashcard()">Lưu thẻ ghi nhớ</button>
+        <button class="btn btn-secondary" style="width:100%;" onclick="addFlashcard()">Lưu thẻ ghi nhớ</button>
       </div>
 
       <div style="font-weight:700; margin:14px 0 8px;">Danh sách câu trắc nghiệm</div>
@@ -413,10 +419,30 @@
   </div>
 
   <script>
+    const CORE_SUBJECTS_11 = [
+      "Toán 11",
+      "Vật lí 11",
+      "Hóa học 11",
+      "Sinh học 11",
+      "Ngữ văn 11",
+      "Lịch sử 11",
+      "Địa lí 11",
+      "Tiếng Anh 11",
+      "GD KT & PL 11",
+      "Tin học 11"
+    ];
+
     const defaultCards = [
       { id: 1, subject: "Toán 11", front: "Đạo hàm của sin(x) là gì?", back: "(sin x)' = cos x" },
-      { id: 2, subject: "Hóa 11", front: "Công thức chung của ankan là gì?", back: "CnH2n+2 (với n ≥ 1)" },
-      { id: 3, subject: "Lịch sử 11", front: "Cách mạng tháng Mười Nga diễn ra năm nào?", back: "Năm 1917" }
+      { id: 2, subject: "Vật lí 11", front: "Chu kỳ dao động điều hòa T liên hệ với tần số góc ω thế nào?", back: "T = 2π / ω" },
+      { id: 3, subject: "Hóa học 11", front: "Công thức chung của ankan là gì?", back: "CnH2n+2 (với n ≥ 1)" },
+      { id: 4, subject: "Sinh học 11", front: "Quá trình quang hợp diễn ra chủ yếu ở bào quan nào?", back: "Lục lạp" },
+      { id: 5, subject: "Ngữ văn 11", front: "Thơ trữ tình chú trọng điều gì nhất?", back: "Cảm xúc, tâm trạng và rung động nội tâm của nhân vật trữ tình" },
+      { id: 6, subject: "Lịch sử 11", front: "Cách mạng tháng Mười Nga diễn ra năm nào?", back: "Năm 1917" },
+      { id: 7, subject: "Địa lí 11", front: "Dân số thế giới tăng nhanh chủ yếu do yếu tố nào?", back: "Tỷ suất sinh thô và chênh lệch giữa tỷ suất sinh - tỷ suất tử" },
+      { id: 8, subject: "Tiếng Anh 11", front: "'used to + V_inf' dùng để làm gì?", back: "Diễn tả thói quen hoặc trạng thái từng có trong quá khứ" },
+      { id: 9, subject: "GD KT & PL 11", front: "Cạnh tranh lành mạnh trong kinh tế mang lại lợi ích gì?", back: "Thúc đẩy đổi mới, nâng cao chất lượng và lợi ích cho người tiêu dùng" },
+      { id: 10, subject: "Tin học 11", front: "Hệ quản trị cơ sở dữ liệu (DBMS) giúp làm gì?", back: "Tạo, lưu trữ, cập nhật, truy vấn và bảo mật dữ liệu an toàn" }
     ];
 
     const defaultQuizzes = [
@@ -430,32 +456,90 @@
       },
       {
         id: 102,
-        subject: "Hóa 11",
-        question: "Hydrocacbon no, mạch hở (ankan) có công thức tổng quát là gì?",
-        options: ["CnH2n", "CnH2n+2", "CnH2n-2", "CnH2n+1OH"],
-        answer: 1,
-        explain: "Ankan no mạch hở nên số H tối đa là 2n + 2."
+        subject: "Vật lí 11",
+        question: "Trong dao động điều hòa, đại lượng nào biến thiên điều hòa cùng pha với li độ x?",
+        options: ["Vận tốc v", "Gia tốc a", "Lực kéo về F", "Cơ năng W"],
+        answer: 2,
+        explain: "Lực kéo về F = -kx cùng pha với li độ x; còn gia tốc a ngược pha với x."
       },
       {
         id: 103,
+        subject: "Hóa học 11",
+        question: "Hydrocacbon no, mạch hở (ankan) có công thức tổng quát là gì?",
+        options: ["CnH2n", "CnH2n+2", "CnH2n-2", "CnH2n+1OH"],
+        answer: 1,
+        explain: "Ankan no mạch hở nên công thức chung là CnH2n+2 (n ≥ 1)."
+      },
+      {
+        id: 104,
+        subject: "Sinh học 11",
+        question: "Pha sáng của quang hợp diễn ra ở vị trí nào trong lục lạp?",
+        options: ["Chất nền (stroma)", "Màng tilacoit", "Nhân tế bào", "Ti thể"],
+        answer: 1,
+        explain: "Pha sáng xảy ra trên màng tilacoit, tạo ra ATP và NADPH."
+      },
+      {
+        id: 105,
+        subject: "Ngữ văn 11",
+        question: "Đặc trưng nổi bật của văn bản nghị luận là gì?",
+        options: [
+          "Kể chuỗi sự kiện có nhân vật và cốt truyện",
+          "Trình bày luận điểm, lý lẽ và bằng chứng để thuyết phục",
+          "Miêu tả chi tiết ngoại hình nhân vật",
+          "Chia dòng, chia khổ theo vần điệu"
+        ],
+        answer: 1,
+        explain: "Nghị luận tập trung làm rõ vấn đề bằng luận điểm, lý lẽ và dẫn chứng."
+      },
+      {
+        id: 106,
         subject: "Lịch sử 11",
         question: "Cách mạng tháng Mười Nga bùng nổ vào năm nào?",
         options: ["1905", "1914", "1917", "1921"],
         answer: 2,
-        explain: "Cách mạng tháng Mười Nga diễn ra năm 1917, mở ra thời kỳ mới."
+        explain: "Cách mạng tháng Mười Nga diễn ra năm 1917 do Đảng Bônsêvích lãnh đạo."
       },
       {
-        id: 104,
-        subject: "Tiếng Anh 11",
-        question: "Cấu trúc 'used to + V_inf' dùng để diễn tả điều gì?",
+        id: 107,
+        subject: "Địa lí 11",
+        question: "Tháp dân số có đáy rộng, đỉnh nhọn thường phản ánh đặc điểm nào?",
         options: [
-          "Thói quen hoặc trạng thái từng xảy ra trong quá khứ",
-          "Hành động đang xảy ra ngay lúc nói",
-          "Kế hoạch chắc chắn ở tương lai gần",
-          "Câu điều kiện loại 1"
+          "Dân số già hóa nhanh, tỷ lệ sinh rất thấp",
+          "Tỷ lệ trẻ em cao, cơ cấu dân số trẻ",
+          "Không có người trong độ tuổi lao động",
+          "Tỷ lệ đô thị hóa đạt 100%"
         ],
+        answer: 1,
+        explain: "Đáy rộng cho thấy nhóm tuổi trẻ chiếm tỷ trọng lớn."
+      },
+      {
+        id: 108,
+        subject: "Tiếng Anh 11",
+        question: "Chọn đáp án đúng: 'She used ___ up early when she lived in the dorm.'",
+        options: ["get", "to get", "getting", "got"],
+        answer: 1,
+        explain: "Cấu trúc 'used to + động từ nguyên mẫu' chỉ thói quen trong quá khứ."
+      },
+      {
+        id: 109,
+        subject: "GD KT & PL 11",
+        question: "Chủ thể nào đóng vai trò trung gian kết nối người sản xuất với người tiêu dùng?",
+        options: ["Chủ thể trung gian", "Chủ thể tiêu dùng", "Chủ thể nhà nước", "Chủ thể xuất khẩu"],
         answer: 0,
-        explain: "'used to + V nguyên mẫu' nói về việc trước đây từng làm/từng có nhưng nay không còn như vậy."
+        explain: "Chủ thể trung gian giúp hàng hóa lưu thông thuận lợi từ nơi sản xuất đến nơi tiêu dùng."
+      },
+      {
+        id: 110,
+        subject: "Tin học 11",
+        question: "Khóa chính (Primary Key) trong bảng cơ sở dữ liệu có đặc điểm nào?",
+        options: [
+          "Cho phép trùng lặp mọi giá trị",
+          "Dùng để nhận diện duy nhất mỗi bản ghi trong bảng",
+          "Chỉ dùng cho cột chứa hình ảnh",
+          "Tự động xóa dữ liệu mỗi ngày"
+        ],
+        answer: 1,
+        explain: "Mỗi giá trị khóa chính là duy nhất để phân biệt từng dòng (bản ghi) trong bảng."
       }
     ];
 
@@ -465,8 +549,8 @@
       "Tuyệt vời, bạn đang nhớ bài dần rồi đấy."
     ];
 
-    let cards = JSON.parse(localStorage.getItem("noitru_cards_v1")) || defaultCards;
-    let quizzes = JSON.parse(localStorage.getItem("noitru_quizzes_v2")) || defaultQuizzes;
+    let cards = JSON.parse(localStorage.getItem("noitru_cards_v21")) || defaultCards;
+    let quizzes = JSON.parse(localStorage.getItem("noitru_quizzes_v21")) || defaultQuizzes;
     let wrongIds = JSON.parse(localStorage.getItem("noitru_wrong_v2")) || [];
     let xp = Number(localStorage.getItem("noitru_xp_v2") || 0);
     let streak = Number(localStorage.getItem("noitru_streak_v2") || 0);
@@ -480,8 +564,8 @@
     let isFlipped = false;
 
     function saveAll() {
-      localStorage.setItem("noitru_cards_v1", JSON.stringify(cards));
-      localStorage.setItem("noitru_quizzes_v2", JSON.stringify(quizzes));
+      localStorage.setItem("noitru_cards_v21", JSON.stringify(cards));
+      localStorage.setItem("noitru_quizzes_v21", JSON.stringify(quizzes));
       localStorage.setItem("noitru_wrong_v2", JSON.stringify(wrongIds));
       localStorage.setItem("noitru_xp_v2", String(xp));
       localStorage.setItem("noitru_streak_v2", String(streak));
@@ -522,12 +606,16 @@
     function updateSubjectOptions() {
       const select = document.getElementById("subjectFilter");
       const currentVal = select.value;
-      const allSubjects = [...new Set([...quizzes.map(q => q.subject), ...cards.map(c => c.subject)])];
-      select.innerHTML = `<option value="ALL">Tất cả các môn</option>`;
-      allSubjects.forEach(sub => {
-        select.innerHTML += `<option value="${sub}">${sub}</option>`;
+      const extraSubjects = [...new Set([...quizzes.map(q => q.subject), ...cards.map(c => c.subject)])]
+        .filter(s => !CORE_SUBJECTS_11.includes(s));
+      const subjects = [...CORE_SUBJECTS_11, ...extraSubjects];
+
+      select.innerHTML = `<option value="ALL">Tất cả các môn (${subjects.length} môn)</option>`;
+      subjects.forEach(sub => {
+        const qCount = quizzes.filter(q => q.subject === sub).length;
+        select.innerHTML += `<option value="${sub}">${sub} (${qCount} câu)</option>`;
       });
-      if (allSubjects.includes(currentVal)) select.value = currentVal;
+      if (subjects.includes(currentVal)) select.value = currentVal;
     }
 
     function onFilterChange() {
@@ -549,14 +637,91 @@
       renderQuiz();
     }
 
-    function shuffleQuiz() {
-      for (let i = quizPool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [quizPool[i], quizPool[j]] = [quizPool[j], quizPool[i]];
+    function generateMiniSet(limit) {
+      const sub = document.getElementById("subjectFilter").value;
+      const onlyWrong = document.getElementById("onlyWrongBox").checked;
+      let source = quizzes.filter(q => {
+        const matchSub = sub === "ALL" || q.subject === sub;
+        const matchWrong = !onlyWrong || wrongIds.includes(q.id);
+        return matchSub && matchWrong;
+      });
+      if (source.length === 0) {
+        alert("Không có câu hỏi nào phù hợp với bộ lọc hiện tại.");
+        return;
       }
+      const copy = [...source];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      quizPool = copy.slice(0, limit);
       quizIdx = 0;
       answered = false;
       renderQuiz();
+    }
+
+    // Tự tạo câu hỏi trắc nghiệm mới từ kho Thẻ nhớ
+    function autoGenerateFromCards() {
+      if (cards.length < 2) {
+        alert("Cần ít nhất 2 thẻ ghi nhớ để tự tạo câu hỏi trắc nghiệm có đáp án gây nhiễu.");
+        return;
+      }
+      const subFilter = document.getElementById("subjectFilter").value;
+      const candidates = subFilter === "ALL" ? cards : cards.filter(c => c.subject === subFilter);
+      const baseCard = candidates.length > 0
+        ? candidates[Math.floor(Math.random() * candidates.length)]
+        : cards[Math.floor(Math.random() * cards.length)];
+
+      const otherBacks = cards
+        .filter(c => c.id !== baseCard.id && c.back !== baseCard.back)
+        .map(c => c.back);
+
+      const distractors = [];
+      const shuffledBacks = [...otherBacks].sort(() => Math.random() - 0.5);
+      for (const b of shuffledBacks) {
+        if (!distractors.includes(b)) distractors.push(b);
+        if (distractors.length === 3) break;
+      }
+
+      const fallbackPool = [
+        "Không có đáp án đúng trong các lựa chọn này",
+        "Chỉ đúng khi hệ số bằng 0",
+        "Đáp án ngược lại so với khái niệm gốc"
+      ];
+      while (distractors.length < 3) {
+        const fb = fallbackPool[distractors.length];
+        if (!distractors.includes(fb) && fb !== baseCard.back) distractors.push(fb);
+      }
+
+      const rawOptions = [baseCard.back, ...distractors];
+      for (let i = rawOptions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [rawOptions[i], rawOptions[j]] = [rawOptions[j], rawOptions[i]];
+      }
+
+      const newQ = {
+        id: Date.now() + Math.floor(Math.random() * 100),
+        subject: baseCard.subject,
+        question: `[Tự tạo từ thẻ nhớ] ${baseCard.front}`,
+        options: rawOptions,
+        answer: rawOptions.indexOf(baseCard.back),
+        explain: `Dựa trên thẻ ghi nhớ ${baseCard.subject}: "${baseCard.back}".`
+      };
+
+      quizzes.unshift(newQ);
+      saveAll();
+      updateSubjectOptions();
+      renderManageQuizList();
+
+      // Đưa câu vừa tự tạo lên làm câu hiện tại để bạn thử ngay
+      const subNow = document.getElementById("subjectFilter").value;
+      if (subNow === "ALL" || subNow === newQ.subject) {
+        quizPool = [newQ, ...quizPool.filter(q => q.id !== newQ.id)];
+        quizIdx = 0;
+        answered = false;
+        renderQuiz();
+      }
+      alert(`Đã tự tạo 1 câu trắc nghiệm môn ${newQ.subject} từ Thẻ nhớ!`);
     }
 
     function renderQuiz() {
@@ -573,8 +738,8 @@
       if (quizPool.length === 0) {
         subEl.innerText = "THÔNG BÁO";
         qEl.innerText = document.getElementById("onlyWrongBox").checked
-          ? "Chưa có câu nào nằm trong danh sách 'Chỉ câu hay sai'. Bạn làm rất tốt!"
-          : "Chưa có câu trắc nghiệm ở mục này. Hãy sang tab 'Thêm bài' để tạo nhé.";
+          ? "Chưa có câu nào nằm trong danh sách 'Hay sai'. Bạn làm rất tốt!"
+          : "Môn này chưa có câu hỏi. Hãy bấm '⚡ Tự tạo câu từ Thẻ nhớ' hoặc qua tab 'Tạo & Quản lý' để thêm nhé.";
         optEl.innerHTML = "";
         cntEl.innerText = "0 / 0";
         return;
@@ -624,7 +789,7 @@
         renderGameBar();
         const letters = ["A", "B", "C", "D"];
         fbEl.className = "feedback-box feedback-bad";
-        fbEl.innerHTML = `<strong>Chưa đúng rồi! Đáp án đúng là ${letters[item.answer]}.</strong> Câu này đã được lưu vào danh sách ôn lại.${explainText}`;
+        fbEl.innerHTML = `<strong>Chưa đúng rồi! Đáp án đúng là ${letters[item.answer]}.</strong> Câu này đã lưu vào mục Hay sai.${explainText}`;
       }
     }
 
@@ -700,7 +865,7 @@
         return;
       }
 
-      box.innerHTML = list.map(q => {
+      box.innerHTML = list.slice(0, 30).map(q => {
         const isWrong = wrongIds.includes(q.id);
         return `
           <div class="item-card">
@@ -717,7 +882,6 @@
       }).join("");
     }
 
-    // Flashcards
     function filterCards() {
       const val = document.getElementById("subjectFilter").value;
       filteredCards = val === "ALL" ? [...cards] : cards.filter(c => c.subject === val);
@@ -770,7 +934,7 @@
         return;
       }
       cards.unshift({ id: Date.now(), subject, front, back });
-      localStorage.setItem("noitru_cards_v1", JSON.stringify(cards));
+      saveAll();
       document.getElementById("fFront").value = "";
       document.getElementById("fBack").value = "";
       updateSubjectOptions();
